@@ -59,6 +59,10 @@ h3{font-size:18px;color:var(--mute);margin:16px 0 8px}
 .chips button[aria-pressed="true"]{border-color:var(--work);box-shadow:inset 0 0 0 1px var(--work)}
 .chips button[aria-pressed="true"] span::before{content:'✓ ';color:var(--work);font-weight:700}
 .fig{display:block;width:100%}
+.filter{display:flex;flex-wrap:wrap;gap:6px}
+.filter button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-weight:600;font-size:14px}
+.day .kg select{width:auto}
 .name .fig{width:64px;flex:none}
 .name{align-items:center}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -84,7 +88,7 @@ select{font:500 16px var(--body);min-height:44px;border-radius:8px;border:1px so
   <div id="tab-workout">
   <p class="sub" data-t="sub">Watch each move, choose your exercises and set each timer. When the alarm sounds, the app moves you on.</p>
   <div class="cols">
-    <section><h2 data-t="exercises">Exercises</h2><div id="library"></div></section>
+    <section><h2 data-t="exercises">Exercises</h2><div class="filter"><button type="button" data-show="all" data-t="f_all">All</button><button type="button" data-show="body" data-t="f_body">Bodyweight</button><button type="button" data-show="weights" data-t="f_weights">Weights</button><button type="button" data-show="cardio" data-t="f_cardio">Cardio machines</button></div><div id="library"></div></section>
     <section>
       <h2 data-t="routine">Your routine</h2>
       <ol id="routine"></ol>
@@ -117,6 +121,7 @@ select{font:500 16px var(--body);min-height:44px;border-radius:8px;border:1px so
 #phase{font:700 22px var(--disp);text-transform:uppercase}
 #ex{font-size:clamp(36px,9vw,56px);margin:4px 0}
 #demo .fig{max-width:300px;max-height:34vh;margin:4px auto 0}
+#load{font:700 28px var(--disp);margin:2px 0}
 #cue{margin:0 auto;max-width:34ch;min-height:3em}
 #clock{font:700 clamp(80px,min(26vw,18vh),160px)/1 var(--disp);font-variant-numeric:tabular-nums}
 .bar{height:10px;background:rgb(255 255 255/.28);border-radius:99px;overflow:hidden}
@@ -133,6 +138,7 @@ select{font:500 16px var(--body);min-height:44px;border-radius:8px;border:1px so
     <h2 id="ex"></h2>
     <div id="demo"></div>
     <small id="view"></small>
+    <p id="load"></p>
     <p id="cue"></p>
     <div id="clock" role="timer"></div>
     <div class="bar" id="barwrap"><i id="fill"></i></div>
@@ -157,7 +163,21 @@ const circle=(x,y)=>front(`100,22 100,40 100,75 ${124+x/2},${40+y/2} ${148+x},${
 const angel=a=>front(`100,20 100,40 100,82 ${a} 108,106 112,132`);
 const run=['106,20 103,38 98,72 92,54 100,68 120,94 130,122 118,52 132,42 84,96 62,108','106,18 103,36 98,70 102,56 114,66 102,98 100,123 104,56 116,66 116,88 92,96','106,20 103,38 98,72 118,52 132,42 84,96 62,108 92,54 100,68 120,94 130,122','106,18 103,36 98,70 104,56 116,66 116,88 92,96 102,56 114,66 102,98 100,123'];
 const ell=(a,b,c,d)=>`100,16 100,34 98,68 ${a} ${b} ${c} ${d}`;
+const legs='102,100 100,125',legsB='95,100 92,125';
+const side=(top,a,b)=>`${top} ${a} ${legs} ${b} ${legsB}`;
+const up3='100,22 100,40 100,75';
+const hinge=(a,b)=>`142,60 126,66 92,80 ${a} 102,102 96,125 ${b} 95,102 89,125`;
+const flat=(a,b)=>`48,116 66,118 104,118 ${a} 128,94 134,123 ${b} 123,94 128,123`;
+const both=a=>front(`${up3} ${a} 104,100 108,125`);
 const FIG={
+ goblet:{t:2.6,bell:[4],f:[side(up3,'112,58 114,46','108,58 111,47'),'117,47 108,62 82,96 122,82 124,68 112,99 100,125 118,82 121,69 106,97 93,125']},
+ floorpress:{t:2.4,bell:[4,8],f:[flat('78,122 78,102','73,122 73,102'),flat('67,98 66,78','62,98 61,78')]},
+ row:{t:2.2,bell:[4,8],f:[hinge('128,86 128,106','122,86 122,106'),hinge('106,62 114,80','101,64 109,82')]},
+ press:{t:2.4,bell:[4,8],view:'Front view',f:[both('124,50 122,30'),both('116,20 110,0')]},
+ curl:{t:2.4,bell:[4,8],f:[side(up3,'102,60 104,80','97,60 98,80'),side(up3,'102,60 119,48','97,60 113,49')]},
+ triceps:{t:2.4,bell:[4],f:[side(up3,'106,22 88,32','103,22 87,33'),side(up3,'105,20 106,0','101,20 104,1')]},
+ rdl:{t:3,bell:[4,8],f:[side(up3,'103,60 106,79','98,60 100,79'),'146,66 130,70 90,76 130,90 130,110 100,100 100,125 124,90 124,110 93,100 92,125']},
+ raise:{t:2.4,bell:[4,8],view:'Front view',f:[both('112,60 117,77'),both('124,44 146,42')]},
  trampoline:{t:1,view:'Front view',prop:'M52 114Q100 122 148 114M60 116L54 128M140 116L146 128',f:[front('100,18 100,36 100,72 114,52 122,68 114,93 110,116'),front('100,2 100,20 100,55 118,30 128,16 106,76 108,97')]},
  stepper:{t:1.4,pedal:true,prop:'M132 58V125M132 58H146M68 126H146',f:['100,14 100,32 98,66 116,48 132,58 118,82 106,104 112,48 130,58 100,92 94,118','100,14 100,32 98,66 116,48 132,58 102,92 100,118 112,48 130,58 112,82 100,104']},
  elliptical:{t:1.8,pedal:true,stick:()=>[136,122],prop:'M66 124H146',ease:false,f:[ell('102,52 116,52','116,88 120,108','118,48 138,46','90,92 76,108'),ell('110,50 127,49','116,76 98,98','110,50 127,49','100,92 98,116'),ell('118,48 138,46','90,92 76,108','102,52 116,52','116,88 120,108'),ell('110,50 127,49','100,92 98,116','110,50 127,49','116,76 98,98')]},
@@ -205,6 +225,7 @@ function pose(svg,time){
   let g='';
   if(d.stick)for(const i of[4,8])g+=`M${P[i]}L${d.stick(P[i])}`;
   if(d.pedal)for(const i of[6,10])g+=`M${P[i][0]-10},${P[i][1]+5}h20`;
+  if(d.bell)for(const i of d.bell)g+=`M${P[i][0]-6},${P[i][1]}a6 6 0 1 0 12 0a6 6 0 1 0 -12 0`;
   gear.setAttribute('d',g);
   head.setAttribute('cx',h[0]);head.setAttribute('cy',h[1]);
 }
@@ -224,8 +245,9 @@ const T={
  sr:{title:'Intervalni trening celog tela',sub:'Pogledajte svaki pokret, izaberite vežbe i podesite tajmere. Kada se oglasi alarm, aplikacija prelazi na sledeću vežbu.',exercises:'Vežbe',routine:'Vaš trening',restL:'Odmor između vežbi',noRest:'Bez odmora',seconds:'sekundi',rounds:'Runde',start:'Počni trening',test:'Isprobaj zvuk alarma',pause:'Pauza',resume:'Nastavi',skip:'Preskoči',back:'Nazad',add:'+10 s',end:'Završi trening',toRoutine:'Nazad na moj trening',shorten:'Skrati',lengthen:'Produži',up:'Pomeri gore',down:'Pomeri dole',remove:'Ukloni',empty:'Još nema vežbi. Dodirnite vežbu na listi da je dodate.',ready:'Pripremite se',work:'Vežbajte',rest:'Odmor',next:'Sledeće: ',lastOne:'Poslednja vežba!',soon:'Počinje uskoro',finished:'Gotovo',complete:'Trening je završen',
   count:(e,n)=>`Vežbe: ${e} · Runde: ${n}`,pos:(i,t,k,n)=>`Vežba ${i} od ${t}, runda ${k} od ${n}`,done:(c,t)=>`Završeni tajmeri: ${c}. Ukupno vreme: ${t}.`,'Front view':'Pogled spreda','Seen from above':'Pogled odozgo'}
 };
-const GROUPS_SR={'Cardio equipment':'Kardio sprave i štapovi',Legs:'Noge','Chest and arms':'Grudi i ruke','Back and shoulders':'Leđa i ramena',Core:'Trup','Full body and cardio':'Celo telo i kardio'};
+const GROUPS_SR={Weights:'Vežbe s tegovima','Cardio equipment':'Kardio sprave i štapovi',Legs:'Noge','Chest and arms':'Grudi i ruke','Back and shoulders':'Leđa i ramena',Core:'Trup','Full body and cardio':'Celo telo i kardio'};
 const SR={
+ goblet:['Goblet čučanj','Držite jednu bučicu na grudima i spustite se među pete.'],floorpress:['Potisak s poda bučicama','Lezite na leđa i gurajte dok ruke ne budu ispružene.'],row:['Veslanje u pretklonu','Pretklon iz kukova, ravna leđa, laktove vucite ka rebrima.'],press:['Potisak za ramena','Gurajte iznad glave bez izvijanja donjeg dela leđa.'],curl:['Pregib za biceps','Laktovi uz telo, spuštajte polako.'],triceps:['Triceps ekstenzija iznad glave','Laktovi gledaju gore. Pomeraju se samo podlaktice.'],rdl:['Rumunsko mrtvo dizanje','Blago savijena kolena, kukovi unazad, tegovi uz telo.'],raise:['Lateralno podizanje','Podižite u stranu do visine ramena, lakat blago savijen.'],
  trampoline:['Fitnes trambolina','Skačite nisko, mekih kolena, i ostanite blizu sredine podloge.'],
  stepper:['Steper','Stojte uspravno, gurajte celim stopalom i lagano se držite za rukohvat.'],elliptical:['Eliptični trenažer','Gurajte i vucite ručke, pete ostaju na pedalama.'],treadmill:['Traka za trčanje','Počnite polako pa ubrzajte. Gledajte napred, ne u stopala.'],nordic:['Nordijsko trčanje','Sa štapovima odgurnite se iza kuka, suprotna ruka i noga.'],
  squat:['Čučnjevi','Stopala u širini ramena. Spustite kukove unazad, grudi gore.'],lunge:['Iskoraci unazad','Koraknite unazad, spustite oba kolena i menjajte noge.'],bridge:['Podizanje kukova','Gurajte petama i stegnite zadnjicu na vrhu.'],wall:['Sedenje uza zid','Leđa uz zid, butine skoro paralelne s podom.'],
@@ -241,6 +263,7 @@ const exCue=id=>lang==='sr'?SR[id][1]:ALL[id].cue;
 </script>
 <script>
 const LIB={
+ Weights:[['goblet','Goblet squat',40,'Hold one dumbbell at your chest and sit between your heels.'],['floorpress','Dumbbell floor press',40,'Lie on your back and press up until your arms are straight.'],['row','Bent-over row',40,'Hinge at the hips, flat back, pull elbows to your ribs.'],['press','Shoulder press',40,'Press overhead without arching your lower back.'],['curl','Biceps curl',40,'Keep elbows by your sides and lower slowly.'],['triceps','Overhead triceps extension',40,'Elbows point up. Only the forearms move.'],['rdl','Romanian deadlift',40,'Soft knees, push hips back, keep the weights close.'],['raise','Lateral raise',30,'Lift out to shoulder height with a slight elbow bend.']],
  'Cardio equipment':[['trampoline','Fitness trampoline',300,'Bounce low with soft knees and stay near the centre of the mat.'],['stepper','Stepper',300,'Stand tall, press through the whole foot and hold the rail lightly.'],['elliptical','Elliptical trainer',600,'Push and pull the handles, keep your heels on the pedals.'],['treadmill','Treadmill',600,'Start slowly, then build pace. Look ahead, not at your feet.'],['nordic','Nordic running',600,'With poles, push back past your hip, opposite arm and leg.']],
  Legs:[['squat','Bodyweight squats',45,'Feet shoulder width. Sit back and keep your chest up.'],['lunge','Reverse lunges',45,'Step back, lower both knees, alternate legs.'],['bridge','Glute bridges',40,'Drive through your heels and squeeze at the top.'],['wall','Wall sit',30,'Back flat on the wall, thighs near parallel.']],
  'Chest and arms':[['push','Push-ups',40,'Body in one line. Drop to your knees if needed.'],['dips','Chair dips',30,'Use a sturdy chair. Elbows point straight back.'],['pike','Pike push-ups',30,'Hips high, lower your head between your hands.']],
@@ -254,6 +277,17 @@ const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 let routine=['jacks','squat','push','angels','lunge','plank','bridge','climb'].map(id=>({id,secs:ALL[id].secs}));
 try{const d=JSON.parse(localStorage.getItem('fbit'));if(d){routine=d.routine.filter(r=>ALL[r.id]);$('rest').value=d.rest;$('rounds').value=d.rounds}}catch(e){}
 
+const BELL=new Set(LIB.Weights.map(x=>x[0]));
+const START_KG={goblet:8,floorpress:6,row:8,press:4,curl:4,triceps:4,rdl:10,raise:2};
+const KGS=[1,2,3,4,5,6,7,8,9,10,12,14,16,18,20,22.5,25,27.5,30,32.5,35,37.5,40,45,50,55,60,70,80,90,100];
+let lastKg={};try{lastKg=JSON.parse(localStorage.getItem('fbit-kg'))||{}}catch(e){}
+const kgOf=r=>r.kg||lastKg[r.id]||START_KG[r.id];
+function weightPick(r,uid,after){
+  const sel=el('select',{id:uid},...KGS.map(k=>el('option',{value:k,textContent:k+' kg'})));
+  sel.value=kgOf(r);
+  sel.onchange=()=>{r.kg=lastKg[r.id]=+sel.value;try{localStorage.setItem('fbit-kg',JSON.stringify(lastKg))}catch(e){}after()};
+  return el('label',{className:'kg'},el('span',{textContent:t('weight')}),sel);
+}
 function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n}
 function btn(text,label,fn,off){const b=el('button',{type:'button',textContent:text,onclick:fn,disabled:!!off});b.setAttribute('aria-label',label);return b}
 for(const [group,list] of Object.entries(LIB)){
@@ -273,7 +307,8 @@ function draw(){
         btn('+',`${t('lengthen')}: ${name}`,()=>{r.secs=Math.min(GEAR.has(r.id)?3600:600,r.secs+(GEAR.has(r.id)?60:5));draw()},r.secs>=(GEAR.has(r.id)?3600:600)),
         btn('↑',`${t('up')}: ${name}`,()=>move(i,-1),i===0),
         btn('↓',`${t('down')}: ${name}`,()=>move(i,1),i===routine.length-1),
-        Object.assign(btn(t('remove'),`${t('remove')}: ${name}`,()=>{routine.splice(i,1);draw()}),{className:'rm'})))}));
+        Object.assign(btn(t('remove'),`${t('remove')}: ${name}`,()=>{routine.splice(i,1);draw()}),{className:'rm'})),
+      ...(BELL.has(r.id)?[weightPick(r,'kg'+i,draw)]:[]))}));
   if(!routine.length)$('routine').append(el('li',{textContent:t('empty')}));
   const n=+$('rounds').value,rest=+$('rest').value,count=routine.length*n;
   const total=routine.reduce((a,r)=>a+r.secs,0)*n+rest*Math.max(0,count-1);
@@ -298,9 +333,9 @@ let steps=[],at=0,dur=0,left=0,endAt=0,paused=false,timer=null,lastSec=null,lock
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
 function build(){
   const rest=+$('rest').value,n=+$('rounds').value,work=[];
-  for(let k=1;k<=n;k++)routine.forEach((r,i)=>work.push({type:'work',id:r.id,secs:r.secs,label:t('pos')(i+1,routine.length,k,n)}));
-  const out=[{type:'ready',id:work[0].id,secs:5,label:work[0].label}];
-  work.forEach((w,i)=>{if(i&&rest)out.push({type:'rest',id:w.id,secs:rest,label:w.label});out.push(w)});
+  for(let k=1;k<=n;k++)routine.forEach((r,i)=>work.push({type:'work',id:r.id,kg:BELL.has(r.id)?kgOf(r):0,secs:r.secs,label:t('pos')(i+1,routine.length,k,n)}));
+  const out=[{type:'ready',id:work[0].id,kg:work[0].kg,secs:5,label:work[0].label}];
+  work.forEach((w,i)=>{if(i&&rest)out.push({type:'rest',id:w.id,kg:w.kg,secs:rest,label:w.label});out.push(w)});
   return out;
 }
 function go(i){
@@ -309,9 +344,9 @@ function go(i){
   $('player').dataset.phase=s.type;
   $('phase').textContent=t(s.type);
   demo=figure(s.id);demoTime=0;$('demo').replaceChildren(demo);$('view').textContent=FIG[s.id].view?t(FIG[s.id].view):'';
-  $('ex').textContent=exName(s.id);$('cue').textContent=exCue(s.id);
+  $('ex').textContent=exName(s.id);$('cue').textContent=exCue(s.id);$('load').textContent=s.kg?`${t('weight')}: ${s.kg} kg`:'';
   const nx=steps.slice(i+1).find(x=>x.type==='work');
-  $('next').textContent=s.type==='work'?(nx?t('next')+exName(nx.id):t('lastOne')):t('soon');
+  $('next').textContent=s.type==='work'?(nx?t('next')+exName(nx.id)+(nx.kg?` · ${nx.kg} kg`:''):t('lastOne')):t('soon');
   $('pos').textContent=s.label;
   $('prev').disabled=!steps.slice(0,i).some(x=>x.type==='work');
   paint();
@@ -328,7 +363,7 @@ function tick(){
 function show(on){$('player').hidden=!on;$('setup').hidden=on}
 function start(){
   unlock();steps=build();completed=0;paused=false;started=Date.now();
-  ['clock','barwrap','keys','demo','view'].forEach(i=>$(i).hidden=false);$('end').textContent=t('end');
+  ['clock','barwrap','keys','demo','view','load'].forEach(i=>$(i).hidden=false);$('end').textContent=t('end');
   show(true);go(0);clearInterval(timer);timer=setInterval(tick,200);awake();
 }
 function stop(){clearInterval(timer);timer=null;try{lock&&lock.release()}catch(e){}}
@@ -336,7 +371,7 @@ function finish(){
   stop();$('player').dataset.phase='done';
   $('phase').textContent=t('finished');$('ex').textContent=t('complete');
   $('cue').textContent=t('done')(completed,fmt(Math.round((Date.now()-started)/1000)));
-  ['clock','barwrap','keys','demo','view'].forEach(i=>$(i).hidden=true);
+  ['clock','barwrap','keys','demo','view','load'].forEach(i=>$(i).hidden=true);
   $('next').textContent='';$('pos').textContent='';$('end').textContent=t('toRoutine');
 }
 $('start').onclick=start;
@@ -358,30 +393,32 @@ function applyLang(){
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('fbit-lang',lang)}catch(e){}applyLang()});
 </script>
 <script>
-Object.assign(T.en,{tabWorkout:'Workout',tabPlan:'Weekly plan',planSub:'Open a day to change its focus, exercises or times. Then load it into the workout timer.',reset:'Reset the week',resetSure:'Tap again to reset',guide:'Muscle group guide',health:'This is a general plan. Start easy, stop if something hurts, and check with a doctor first if you have a health condition.',focus:'Focus for this day',addEx:'+ Add an exercise',use:'Use this day in the workout',today:'Today',restDay:'Rest day. Recover, or take an easy walk.',min:'min',inApp:'Exercises in this app',gear:'Equipment and machines'});
-Object.assign(T.sr,{tabWorkout:'Trening',tabPlan:'Nedeljni plan',planSub:'Otvorite dan da promenite fokus, vežbe ili vreme. Zatim ga učitajte u tajmer za trening.',reset:'Vrati početnu nedelju',resetSure:'Dodirnite ponovo za potvrdu',guide:'Vodič po grupama mišića',health:'Ovo je opšti plan. Počnite lagano, stanite ako nešto boli, a ako imate zdravstveni problem, prvo se posavetujte s lekarom.',focus:'Fokus za ovaj dan',addEx:'+ Dodaj vežbu',use:'Koristi ovaj dan za trening',today:'Danas',restDay:'Dan odmora. Oporavite se ili lagano prošetajte.',min:'min',inApp:'Vežbe u aplikaciji',gear:'Sprave i oprema'});
+Object.assign(T.en,{weight:'Weight (each dumbbell)',f_all:'All',f_body:'Bodyweight',f_weights:'Weights',f_cardio:'Cardio machines',tabWorkout:'Workout',tabPlan:'Weekly plan',planSub:'Open a day to change its focus, exercises or times. Then load it into the workout timer.',reset:'Reset the week',resetSure:'Tap again to reset',guide:'Muscle group guide',health:'This is a general plan. Start easy, stop if something hurts, and check with a doctor first if you have a health condition.',focus:'Focus for this day',addEx:'+ Add an exercise',use:'Use this day in the workout',today:'Today',restDay:'Rest day. Recover, or take an easy walk.',min:'min',inApp:'Exercises in this app',gear:'Equipment and machines'});
+Object.assign(T.sr,{weight:'Težina (po bučici)',f_all:'Sve',f_body:'Bez opreme',f_weights:'Tegovi',f_cardio:'Kardio sprave',tabWorkout:'Trening',tabPlan:'Nedeljni plan',planSub:'Otvorite dan da promenite fokus, vežbe ili vreme. Zatim ga učitajte u tajmer za trening.',reset:'Vrati početnu nedelju',resetSure:'Dodirnite ponovo za potvrdu',guide:'Vodič po grupama mišića',health:'Ovo je opšti plan. Počnite lagano, stanite ako nešto boli, a ako imate zdravstveni problem, prvo se posavetujte s lekarom.',focus:'Fokus za ovaj dan',addEx:'+ Dodaj vežbu',use:'Koristi ovaj dan za trening',today:'Danas',restDay:'Dan odmora. Oporavite se ili lagano prošetajte.',min:'min',inApp:'Vežbe u aplikaciji',gear:'Sprave i oprema'});
 const DAYS={en:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],sr:['Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota','Nedelja']};
 const FOCUS={
- legs:{en:'Legs and glutes',sr:'Noge i zadnjica',ex:['stepper','squat','lunge','bridge','wall']},
- chest:{en:'Chest and arms',sr:'Grudi i ruke',ex:['jacks','push','dips','pike','plank']},
+ legs:{en:'Legs and glutes',sr:'Noge i zadnjica',ex:['stepper','goblet','rdl','lunge','bridge','wall']},
+ chest:{en:'Chest and arms',sr:'Grudi i ruke',ex:['jacks','floorpress','push','curl','triceps','dips','plank']},
  cardio:{en:'Cardio',sr:'Kardio',ex:['treadmill','elliptical','nordic']},
- back:{en:'Back and shoulders',sr:'Leđa i ramena',ex:['elliptical','superman','angels','circles','pike']},
+ back:{en:'Back and shoulders',sr:'Leđa i ramena',ex:['elliptical','row','press','raise','superman','angels']},
  core:{en:'Core',sr:'Trup',ex:['plank','bicycle','deadbug','side','climb']},
- full:{en:'Full body',sr:'Celo telo',ex:['jacks','squat','push','angels','lunge','plank','burpee']},
+ full:{en:'Full body',sr:'Celo telo',ex:['jacks','goblet','push','row','press','lunge','plank','burpee']},
  rest:{en:'Rest',sr:'Odmor',ex:[]}};
 const MUSCLES=[
- ['Legs','Noge',['squat','lunge','wall'],'Leg press, leg extension, leg curl, stepper, treadmill','Nožni potisak, ekstenzija nogu, fleksija nogu, steper, traka za trčanje'],
- ['Glutes','Zadnjica',['bridge','lunge','squat'],'Barbell hip thrust, cable kickback, stepper, treadmill on an incline','Potisak kukovima sa šipkom, zanoženje na sajli, steper, traka pod nagibom'],
- ['Chest','Grudi',['push'],'Chest press machine, pec deck, dumbbells and a bench','Sprava za potisak s grudi, pek dek, bučice i klupa'],
- ['Back','Leđa',['superman','angels'],'Lat pulldown, seated row, rowing machine, resistance band','Lat mašina, veslanje sedeći, veslački ergometar, elastična traka'],
- ['Shoulders','Ramena',['pike','circles','angels'],'Shoulder press machine, dumbbells, resistance band','Sprava za potisak za ramena, bučice, elastična traka'],
- ['Arms','Ruke',['dips','push'],'Dumbbells for curls, triceps cable pushdown, resistance band','Bučice za biceps, triceps na sajli, elastična traka'],
+ ['Legs','Noge',['squat','lunge','wall','goblet'],'Leg press, leg extension, leg curl, stepper, treadmill','Nožni potisak, ekstenzija nogu, fleksija nogu, steper, traka za trčanje'],
+ ['Glutes','Zadnjica',['bridge','lunge','squat','rdl'],'Barbell hip thrust, cable kickback, stepper, treadmill on an incline','Potisak kukovima sa šipkom, zanoženje na sajli, steper, traka pod nagibom'],
+ ['Chest','Grudi',['push','floorpress'],'Chest press machine, pec deck, dumbbells and a bench','Sprava za potisak s grudi, pek dek, bučice i klupa'],
+ ['Back','Leđa',['superman','angels','row','rdl'],'Lat pulldown, seated row, rowing machine, resistance band','Lat mašina, veslanje sedeći, veslački ergometar, elastična traka'],
+ ['Shoulders','Ramena',['pike','circles','angels','press','raise'],'Shoulder press machine, dumbbells, resistance band','Sprava za potisak za ramena, bučice, elastična traka'],
+ ['Arms','Ruke',['dips','push','curl','triceps'],'Dumbbells for curls, triceps cable pushdown, resistance band','Bučice za biceps, triceps na sajli, elastična traka'],
  ['Core','Trup',['plank','bicycle','deadbug','side'],'Ab wheel, cable machine, back extension bench','Točak za trbušnjake, sajla, klupa za leđnu ekstenziju'],
  ['Heart and lungs','Srce i pluća',['trampoline','jacks','climb','burpee','knees'],'Fitness trampoline, treadmill, elliptical trainer, stepper, Nordic poles, exercise bike','Fitnes trambolina, traka za trčanje, eliptični trenažer, steper, nordijski štapovi, sobni bicikl']];
 const items=ids=>ids.map(id=>({id,secs:ALL[id].secs}));
 const freshWeek=()=>['legs','chest','cardio','back','core','full','rest'].map(f=>({focus:f,list:items(FOCUS[f].ex)}));
 let week=freshWeek();
 try{const w=JSON.parse(localStorage.getItem('fbit-plan'));if(w&&w.length===7)week=w.map(d=>({focus:FOCUS[d.focus]?d.focus:'rest',list:d.list.filter(r=>ALL[r.id])}))}catch(e){}
+const OLD={legs:'stepper,squat,lunge,bridge,wall',chest:'jacks,push,dips,pike,plank',back:'elliptical,superman,angels,circles,pike',full:'jacks,squat,push,angels,lunge,plank,burpee'};
+week.forEach(d=>{if(OLD[d.focus]===d.list.map(r=>r.id).join()&&d.list.every(r=>r.secs===ALL[r.id].secs))d.list=items(FOCUS[d.focus].ex)});
 const today=(new Date().getDay()+6)%7,open=new Set([today]);
 function savePlan(){try{localStorage.setItem('fbit-plan',JSON.stringify(week))}catch(e){}}
 function drawWeek(){
@@ -401,7 +438,8 @@ function drawWeek(){
           btn('−',`${t('shorten')}: ${name}`,()=>{r.secs=Math.max(lo,r.secs-step);change()},r.secs<=lo),
           el('span',{className:'val',textContent:fmt(r.secs)}),
           btn('+',`${t('lengthen')}: ${name}`,()=>{r.secs=Math.min(hi,r.secs+step);change()},r.secs>=hi),
-          Object.assign(btn(t('remove'),`${t('remove')}: ${name}`,()=>{d.list.splice(j,1);change()}),{className:'rm'})))}));
+          Object.assign(btn(t('remove'),`${t('remove')}: ${name}`,()=>{d.list.splice(j,1);change()}),{className:'rm'})),
+        ...(BELL.has(r.id)?[weightPick(r,`dkg${i}-${j}`,()=>{savePlan();drawWeek()})]:[]))}));
     const add=el('select',{id:'add'+i},el('option',{value:'',textContent:t('addEx')}),
       ...Object.entries(LIB).map(([g,l])=>el('optgroup',{label:lang==='sr'?GROUPS_SR[g]:g},...l.filter(x=>!d.list.some(r=>r.id===x[0])).map(x=>el('option',{value:x[0],textContent:exName(x[0])})))));
     add.setAttribute('aria-label',t('addEx'));
@@ -415,6 +453,13 @@ function drawWeek(){
     box.append(sum,body);return box;
   }));
 }
+const kind=g=>g==='Weights'?'weights':g==='Cardio equipment'?'cardio':'body';
+function filterLib(f){
+  document.querySelectorAll('#library h3').forEach(h=>{const hide=f!=='all'&&kind(h.dataset.group)!==f;h.hidden=hide;h.nextElementSibling.hidden=hide});
+  document.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===f));
+}
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>filterLib(b.dataset.show));
+filterLib('all');
 function drawGuide(){
   const sr=lang==='sr';
   $('guide').replaceChildren(...MUSCLES.map(([en,name,ids,gear,gearSr])=>el('div',{className:'muscle'},
