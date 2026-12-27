@@ -12,6 +12,8 @@
 --disp:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161e;--card:#18222d;--ink:#e8eef4;--mute:#9aabbb;--line:#2b3947;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f161e;--card:#18222d;--ink:#e8eef4;--mute:#9aabbb;--line:#2b3947;color-scheme:dark}
+:root[data-mode="light"]{--bg:#eef1f4;--card:#fff;--ink:#14202e;--mute:#596878;--line:#d5dde5;color-scheme:light}
+:root[data-mode="dark"]{--bg:#0f161e;--card:#18222d;--ink:#e8eef4;--mute:#9aabbb;--line:#2b3947;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
 h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.05}
@@ -26,8 +28,9 @@ button:disabled{opacity:.4;cursor:default}
 <style>
 .wrap{max-width:960px;margin:0 auto;padding:24px 16px 40px}
 h1{font-size:clamp(40px,9vw,64px);text-transform:uppercase}
-.langs{display:flex;justify-content:flex-end;gap:6px;margin-bottom:10px}
-.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px}
+.langs{display:flex;gap:6px}
+.langs button[aria-pressed="true"],.sound button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line);margin:16px 0}
 .tabs button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;font:700 22px var(--disp);text-transform:uppercase;color:var(--mute)}
 .tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--work)}
@@ -80,9 +83,10 @@ select{font:500 16px var(--body);min-height:44px;border-radius:8px;border:1px so
 .total b{font:700 34px var(--disp)}
 #start{width:100%;background:var(--work);border-color:var(--work);color:var(--on);font:700 28px var(--disp);text-transform:uppercase;min-height:60px;margin:10px 0}
 #test{width:100%}
+label.sound{display:grid;gap:4px;font-weight:600;font-size:14px;margin-bottom:8px}
 </style>
 <main class="wrap" id="setup">
-  <div class="langs" role="group" aria-label="Language / Jezik"><button type="button" data-lang="en">English</button><button type="button" data-lang="sr">Srpski</button></div>
+  <div class="bar-top"><div class="langs" role="group" aria-label="Theme / Tema"><button type="button" data-theme-pick="auto" data-t="th_auto">Auto</button><button type="button" data-theme-pick="light" data-t="th_light">Light</button><button type="button" data-theme-pick="dark" data-t="th_dark">Dark</button></div><div class="langs" role="group" aria-label="Language / Jezik"><button type="button" data-lang="en">English</button><button type="button" data-lang="sr">Srpski</button></div></div>
   <h1 data-t="title">Full body interval trainer</h1>
   <nav class="tabs"><button type="button" data-tab="workout" data-t="tabWorkout">Workout</button><button type="button" data-tab="plan" data-t="tabPlan">Weekly plan</button></nav>
   <div id="tab-workout">
@@ -98,6 +102,7 @@ select{font:500 16px var(--body);min-height:44px;border-radius:8px;border:1px so
       </div>
       <div class="total"><span id="count"></span><b id="total"></b></div>
       <button id="start" data-t="start">Start workout</button>
+      <label class="sound"><span data-t="soundL">Alarm sound</span><select id="sound"><option value="beeps" data-t="s_beeps">Beeps</option><option value="bell" data-t="s_bell">Boxing bell</option><option value="whistle" data-t="s_whistle">Whistle</option><option value="digital" data-t="s_digital">Digital watch</option><option value="gong" data-t="s_gong">Gong</option><option value="siren" data-t="s_siren">Siren</option><option value="melody" data-t="s_melody">Victory melody</option></select></label>
       <button id="test" data-t="test">Test the alarm sound</button>
     </section>
   </div>
@@ -322,10 +327,22 @@ $('rest').onchange=$('rounds').onchange=draw;
 /* sound */
 let ac;
 function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
-function tone(freq,at,len){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
-  o.type='square';o.frequency.value=freq;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);
+function tone(freq,at,len,type='square',vol=.35,to){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
+  o.type=type;o.frequency.setValueAtTime(freq,t);if(to)o.frequency.linearRampToValueAtTime(to,t+len);
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len);
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
-function alarm(){[0,.3,.6].forEach(a=>tone(880,a,.22));tone(1320,.9,.6);try{navigator.vibrate&&navigator.vibrate([250,100,250,100,500])}catch(e){}}
+const SOUNDS={
+ beeps(){[0,.3,.6].forEach(a=>tone(880,a,.22));tone(1320,.9,.6)},
+ bell(){[0,.45,.9].forEach(a=>[[830,.4],[1245,.2],[2090,.12]].forEach(([f,v])=>tone(f,a,.9,'sine',v)))},
+ whistle(){[[0,.25],[.35,.9]].forEach(([a,l])=>{tone(2300,a,l,'sine',.35);tone(2420,a,l,'sine',.25)})},
+ digital(){[0,.12,.24,.36,.7,.82,.94,1.06].forEach(a=>tone(2048,a,.08))},
+ gong(){[[196,.5],[277,.25],[392,.18],[523,.1]].forEach(([f,v])=>tone(f,0,2.2,'triangle',v))},
+ siren(){[0,.8].forEach(a=>{tone(600,a,.4,'sawtooth',.25,1200);tone(1200,a+.4,.4,'sawtooth',.25,600)})},
+ melody(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.18,i===3?.7:.17,'triangle',.45))}
+};
+function alarm(){(SOUNDS[$('sound').value]||SOUNDS.beeps)();try{navigator.vibrate&&navigator.vibrate([250,100,250,100,500])}catch(e){}}
+try{const v=localStorage.getItem('fbit-sound');if(SOUNDS[v])$('sound').value=v}catch(e){}
+$('sound').onchange=()=>{try{localStorage.setItem('fbit-sound',$('sound').value)}catch(e){}unlock();alarm()};
 $('test').onclick=()=>{unlock();alarm()};
 
 /* player */
@@ -393,8 +410,8 @@ function applyLang(){
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('fbit-lang',lang)}catch(e){}applyLang()});
 </script>
 <script>
-Object.assign(T.en,{weight:'Weight (each dumbbell)',f_all:'All',f_body:'Bodyweight',f_weights:'Weights',f_cardio:'Cardio machines',tabWorkout:'Workout',tabPlan:'Weekly plan',planSub:'Open a day to change its focus, exercises or times. Then load it into the workout timer.',reset:'Reset the week',resetSure:'Tap again to reset',guide:'Muscle group guide',health:'This is a general plan. Start easy, stop if something hurts, and check with a doctor first if you have a health condition.',focus:'Focus for this day',addEx:'+ Add an exercise',use:'Use this day in the workout',today:'Today',restDay:'Rest day. Recover, or take an easy walk.',min:'min',inApp:'Exercises in this app',gear:'Equipment and machines'});
-Object.assign(T.sr,{weight:'Težina (po bučici)',f_all:'Sve',f_body:'Bez opreme',f_weights:'Tegovi',f_cardio:'Kardio sprave',tabWorkout:'Trening',tabPlan:'Nedeljni plan',planSub:'Otvorite dan da promenite fokus, vežbe ili vreme. Zatim ga učitajte u tajmer za trening.',reset:'Vrati početnu nedelju',resetSure:'Dodirnite ponovo za potvrdu',guide:'Vodič po grupama mišića',health:'Ovo je opšti plan. Počnite lagano, stanite ako nešto boli, a ako imate zdravstveni problem, prvo se posavetujte s lekarom.',focus:'Fokus za ovaj dan',addEx:'+ Dodaj vežbu',use:'Koristi ovaj dan za trening',today:'Danas',restDay:'Dan odmora. Oporavite se ili lagano prošetajte.',min:'min',inApp:'Vežbe u aplikaciji',gear:'Sprave i oprema'});
+Object.assign(T.en,{th_auto:'Auto',th_light:'Light',th_dark:'Dark',soundL:'Alarm sound',s_beeps:'Beeps',s_bell:'Boxing bell',s_whistle:'Whistle',s_digital:'Digital watch',s_gong:'Gong',s_siren:'Siren',s_melody:'Victory melody',weight:'Weight (each dumbbell)',f_all:'All',f_body:'Bodyweight',f_weights:'Weights',f_cardio:'Cardio machines',tabWorkout:'Workout',tabPlan:'Weekly plan',planSub:'Open a day to change its focus, exercises or times. Then load it into the workout timer.',reset:'Reset the week',resetSure:'Tap again to reset',guide:'Muscle group guide',health:'This is a general plan. Start easy, stop if something hurts, and check with a doctor first if you have a health condition.',focus:'Focus for this day',addEx:'+ Add an exercise',use:'Use this day in the workout',today:'Today',restDay:'Rest day. Recover, or take an easy walk.',min:'min',inApp:'Exercises in this app',gear:'Equipment and machines'});
+Object.assign(T.sr,{th_auto:'Auto',th_light:'Svetla',th_dark:'Tamna',soundL:'Zvuk alarma',s_beeps:'Bipovi',s_bell:'Boksersko zvono',s_whistle:'Pištaljka',s_digital:'Digitalni sat',s_gong:'Gong',s_siren:'Sirena',s_melody:'Pobednička melodija',weight:'Težina (po bučici)',f_all:'Sve',f_body:'Bez opreme',f_weights:'Tegovi',f_cardio:'Kardio sprave',tabWorkout:'Trening',tabPlan:'Nedeljni plan',planSub:'Otvorite dan da promenite fokus, vežbe ili vreme. Zatim ga učitajte u tajmer za trening.',reset:'Vrati početnu nedelju',resetSure:'Dodirnite ponovo za potvrdu',guide:'Vodič po grupama mišića',health:'Ovo je opšti plan. Počnite lagano, stanite ako nešto boli, a ako imate zdravstveni problem, prvo se posavetujte s lekarom.',focus:'Fokus za ovaj dan',addEx:'+ Dodaj vežbu',use:'Koristi ovaj dan za trening',today:'Danas',restDay:'Dan odmora. Oporavite se ili lagano prošetajte.',min:'min',inApp:'Vežbe u aplikaciji',gear:'Sprave i oprema'});
 const DAYS={en:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],sr:['Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota','Nedelja']};
 const FOCUS={
  legs:{en:'Legs and glutes',sr:'Noge i zadnjica',ex:['stepper','goblet','rdl','lunge','bridge','wall']},
@@ -474,6 +491,14 @@ function tab(name){
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 let armed=false;
 $('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent=t('resetSure');return}armed=false;week=freshWeek();savePlan();drawWeek();$('reset').textContent=t('reset')};
+function theme(m){
+  if(m==='light'||m==='dark')document.documentElement.dataset.mode=m;else{m='auto';delete document.documentElement.dataset.mode}
+  document.querySelectorAll('[data-theme-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themePick===m));
+  try{localStorage.setItem('fbit-theme',m)}catch(e){}
+}
+document.querySelectorAll('[data-theme-pick]').forEach(b=>b.onclick=()=>theme(b.dataset.themePick));
+let savedTheme='auto';try{savedTheme=localStorage.getItem('fbit-theme')||'auto'}catch(e){}
+theme(savedTheme);
 tab('workout');
 applyLang();
 requestAnimationFrame(animate);
