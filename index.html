@@ -31,7 +31,7 @@ h1{font-size:clamp(40px,9vw,64px);text-transform:uppercase}
 .bar-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px}
 .langs{display:flex;gap:6px}
 .langs button[aria-pressed="true"],.sound button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line);margin:16px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--line);margin:16px 0}
 .tabs button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;font:700 22px var(--disp);text-transform:uppercase;color:var(--mute)}
 .tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--work)}
 #week{display:grid;gap:8px;margin-bottom:10px}
@@ -52,6 +52,35 @@ summary .tag{color:var(--work);font-weight:600}
 .muscle h4{margin:10px 0 4px;font-size:13px;color:var(--mute);text-transform:uppercase}
 .muscle p{margin:0}
 .moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;line-height:1.2}
+.tabs button{padding:8px 4px;font-size:19px}
+#menu{display:grid;gap:8px;margin:12px 0}
+.stats{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
+.muscle h3{margin-top:10px}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--rest)}
+.pday{display:grid;grid-template-columns:40px 1fr 56px;gap:8px;align-items:center;font-size:14px}
+.meal{display:grid;gap:6px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.day h4{margin:0;font-size:15px}
+.food{display:grid;grid-template-columns:minmax(0,1fr) 76px 12px 44px;gap:6px;align-items:center;font-size:14px}
+.food input{font:500 16px var(--body);width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px}
+@media (max-width:560px){.tabs{grid-template-columns:1fr 1fr}}
+.phead{text-align:center}.phead h2{font-size:clamp(34px,7vw,60px);color:#d81b72;margin:0}
+.phead p{font-size:20px;margin:4px 0 10px;font-style:italic}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}.facts span{border:2px solid #d81b72;border-radius:99px;padding:4px 14px;font-weight:600}
+.wk{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0;font-weight:600}
+.days{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.pday4{background:var(--card);border:3px solid var(--c);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.pday4 h3{background:var(--c);color:#fff;margin:0;padding:10px 12px;font-size:22px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 8px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:4px;border:1px solid var(--line);border-radius:8px;padding:6px;font-size:13px;line-height:1.2;text-align:center}
+.reps{font-weight:700;font-size:14px;background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:6px;padding:3px}
+.cardio{display:flex;gap:10px;align-items:center;margin:auto 8px 0;border-radius:8px;background:var(--c);color:#fff;padding:6px 10px}
+.cardio .fig{width:96px;flex:none}.cardio b,.cardio span{display:block}
+.pday4 .go{margin:0 8px;border-color:var(--c);color:var(--ink);border-width:2px}
+.boxes{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.boxes ul{margin:0;padding-left:18px}.boxes li{background:none;border:0;padding:0;border-radius:0;display:list-item}
+.foot{text-align:center;background:#d81b72;color:#fff;border-radius:10px;padding:10px;font:700 26px var(--disp)}
 .sub{color:var(--mute);margin:6px 0 20px}
 .cols{display:grid;gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 @media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
@@ -88,7 +117,7 @@ label.sound{display:grid;gap:4px;font-weight:600;font-size:14px;margin-bottom:8p
 <main class="wrap" id="setup">
   <div class="bar-top"><div class="langs" role="group" aria-label="Theme / Tema"><button type="button" data-theme-pick="auto" data-t="th_auto">Auto</button><button type="button" data-theme-pick="light" data-t="th_light">Light</button><button type="button" data-theme-pick="dark" data-t="th_dark">Dark</button></div><div class="langs" role="group" aria-label="Language / Jezik"><button type="button" data-lang="en">English</button><button type="button" data-lang="sr">Srpski</button></div></div>
   <h1 data-t="title">Full body interval trainer</h1>
-  <nav class="tabs"><button type="button" data-tab="workout" data-t="tabWorkout">Workout</button><button type="button" data-tab="plan" data-t="tabPlan">Weekly plan</button></nav>
+  <nav class="tabs"><button type="button" data-tab="workout" data-t="tabWorkout">Workout</button><button type="button" data-tab="plan" data-t="tabPlan">Weekly plan</button><button type="button" data-tab="meals" data-t="tabMeals">Meal plan</button><button type="button" data-tab="home" data-t="tabHome">My plan</button></nav>
   <div id="tab-workout">
   <p class="sub" data-t="sub">Watch each move, choose your exercises and set each timer. When the alarm sounds, the app moves you on.</p>
   <div class="cols">
@@ -114,6 +143,14 @@ label.sound{display:grid;gap:4px;font-weight:600;font-size:14px;margin-bottom:8p
     <h2 class="gh" data-t="guide"></h2>
     <div id="guide"></div>
     <p class="sub" data-t="health"></p>
+  </div>
+  <div id="tab-home" hidden><div id="home"></div></div>
+  <div id="tab-meals" hidden>
+    <p class="sub" data-t="mealSub"></p>
+    <div id="avg" class="muscle"></div>
+    <div id="menu"></div>
+    <button type="button" id="mealReset" data-t="mealReset"></button>
+    <p class="sub" data-t="mealNote"></p>
   </div>
 </main>
 
@@ -174,7 +211,28 @@ const up3='100,22 100,40 100,75';
 const hinge=(a,b)=>`142,60 126,66 92,80 ${a} 102,102 96,125 ${b} 95,102 89,125`;
 const flat=(a,b)=>`48,116 66,118 104,118 ${a} 128,94 134,123 ${b} 123,94 128,123`;
 const both=a=>front(`${up3} ${a} 104,100 108,125`);
+const quad=(k,f)=>`152,88 136,96 96,96 137,110 138,124 ${k} ${f} 131,110 130,123 92,124 64,123`;
+const sgl=(hip,k,f,k2,f2)=>`40,116 58,118 ${hip} 76,122 94,122 ${k} ${f} 74,122 90,123 ${k2} ${f2}`;
+const kick=(k,f)=>`108,24 106,42 98,76 118,56 134,62 ${k} ${f} 114,58 130,62 100,100 98,125`;
+const sidelie=(k,f)=>`44,102 60,110 100,118 76,118 90,123 ${k} ${f} 50,122 36,116 128,122 156,124`;
+const walk=(x,l,r)=>`${x},34 ${x},52 ${x},84 ${x+16},70 ${x+4},64 ${r},102 ${r+4},125 ${x-16},70 ${x-4},64 ${l},102 ${l-2},125`;
 const FIG={
+ frog:{t:1.8,f:['40,116 58,118 96,118 76,122 94,122 112,96 124,122 74,122 90,123 120,106 126,123','40,115 58,116 94,98 76,122 94,122 110,82 124,122 74,122 90,123 120,94 126,123']},
+ hydrant:{t:2,f:[quad('98,124','70,123'),quad('110,100','84,92')]},
+ bandkick:{t:2,f:[quad('98,124','70,123'),quad('68,92','40,88')]},
+ sidelift:{t:2.2,f:[quad('72,112','46,124'),quad('68,100','40,100')]},
+ bulgarian:{t:2.6,bell:[4],prop:'M40 101H72M46 101V128M66 101V128',f:['104,22 104,40 104,74 106,58 108,76 114,100 114,125 100,58 101,76 90,100 62,97','106,40 104,58 100,92 106,76 108,94 126,100 114,125 100,76 101,94 88,118 62,97']},
+ bandwalk:{t:1.8,view:'Front view',f:[walk(96,82,110),walk(108,82,134)]},
+ clam:{t:2.2,f:['46,98 62,108 100,116 62,122 48,108 130,110 110,122 80,116 96,120 132,119 110,123','46,98 62,108 100,116 62,122 48,108 122,88 110,121 80,116 96,120 132,119 110,123']},
+ birddog:{t:3,f:['152,88 136,96 96,96 137,110 138,124 98,124 70,123 131,110 130,123 92,124 64,123','152,86 136,96 96,96 156,94 177,90 98,124 70,123 131,110 130,123 66,96 38,92']},
+ wallpush:{t:2.2,prop:'M152 14V128',f:['116,40 106,55 86,88 128,62 150,56 71,107 56,125 124,64 149,60 66,107 50,125','136,48 125,62 99,93 126,82 150,60 78,110 56,125 122,84 149,64 73,110 50,125']},
+ kneeplank:{t:3,f:['152,90 136,98 102,108 137,122 157,123 74,122 54,108 131,122 150,124 70,122 50,110','152,88 136,96 102,105 137,122 157,123 74,122 54,108 131,122 150,124 70,122 50,110']},
+ donkey:{t:2,f:[quad('98,124','70,123'),quad('68,88','66,60')]},
+ sglbridge:{t:2.4,f:[sgl('96,118','122,94','128,123','122,104','148,92'),sgl('94,94','124,90','128,123','120,78','144,62')]},
+ sumo:{t:2.6,view:'Front view',f:[front('100,22 100,40 100,75 112,56 102,64 116,100 130,125'),front('100,44 100,62 100,96 116,78 102,84 136,101 132,125')]},
+ kickback:{t:2,prop:'M134 62V128M134 90H152V128',f:[kick('102,100','104,125'),kick('78,97','55,110')]},
+ legraise:{t:2.2,f:[sidelie('128,117','156,120'),sidelie('126,98','150,80')]},
+ hipthrust:{t:2.4,bell:[4],prop:'M36 101H70M42 101V128M64 101V128',f:['50,82 62,97 90,118 78,108 90,110 116,96 122,125 74,110 86,112 112,96 116,125','47,90 62,96 96,96 80,100 94,90 124,94 122,125 76,101 90,91 120,95 116,125']},
  goblet:{t:2.6,bell:[4],f:[side(up3,'112,58 114,46','108,58 111,47'),'117,47 108,62 82,96 122,82 124,68 112,99 100,125 118,82 121,69 106,97 93,125']},
  floorpress:{t:2.4,bell:[4,8],f:[flat('78,122 78,102','73,122 73,102'),flat('67,98 66,78','62,98 61,78')]},
  row:{t:2.2,bell:[4,8],f:[hinge('128,86 128,106','122,86 122,106'),hinge('106,62 114,80','101,64 109,82')]},
@@ -211,17 +269,18 @@ for(const d of Object.values(FIG))d.p=d.f.map(f=>f.split(' ').map(q=>q.split(','
 const NS='http://www.w3.org/2000/svg';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function svgEl(tag,a){const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);return n}
-function figure(id){
+function figure(id,banded){
   const d=FIG[id],svg=svgEl('svg',{viewBox:'15 -10 170 148',class:'fig','aria-hidden':'true'});
   const line={fill:'none',stroke:'currentColor','stroke-linecap':'round','stroke-linejoin':'round'};
   if(d.floor!==false)svg.append(svgEl('path',{...line,d:'M22 129H178','stroke-width':2,opacity:.35}));
   if(d.prop)svg.append(svgEl('path',{...line,d:d.prop,'stroke-width':4,opacity:.35}));
   const far=svgEl('path',{...line,'stroke-width':7,opacity:d.view?1:.45}),near=svgEl('path',{...line,'stroke-width':8}),head=svgEl('circle',{r:9,fill:'currentColor'});
   const gear=svgEl('path',{...line,'stroke-width':3,opacity:.7});
-  svg.append(gear,far,near,head);svg.parts={d,far,near,head,gear};pose(svg,0);return svg;
+  svg.append(gear,far,near,head);const band=svgEl('path',{...line,stroke:'#ff5ca8','stroke-width':5});svg.append(band);
+  svg.parts={d,far,near,head,gear,band:banded?band:null};pose(svg,0);return svg;
 }
 function pose(svg,time){
-  const {d,far,near,head,gear}=svg.parts,n=d.p.length;
+  const {d,far,near,head,gear,band}=svg.parts,n=d.p.length;
   const u=(time/d.t%1)*n,i=Math.floor(u);let k=u-i;
   k=calm?0:d.ease===false?k:k*k*(3-2*k);
   const P=d.p[i].map(([x,y],j)=>{const[a,b]=d.p[(i+1)%n][j];return [+(x+(a-x)*k).toFixed(1),+(y+(b-y)*k).toFixed(1)]});
@@ -232,6 +291,7 @@ function pose(svg,time){
   if(d.pedal)for(const i of[6,10])g+=`M${P[i][0]-10},${P[i][1]+5}h20`;
   if(d.bell)for(const i of d.bell)g+=`M${P[i][0]-6},${P[i][1]}a6 6 0 1 0 12 0a6 6 0 1 0 -12 0`;
   gear.setAttribute('d',g);
+  if(band)band.setAttribute('d',`M${P[5]}L${P[9]}`);
   head.setAttribute('cx',h[0]);head.setAttribute('cy',h[1]);
 }
 let demo=null,demoTime=0,last=0;
@@ -250,8 +310,10 @@ const T={
  sr:{title:'Intervalni trening celog tela',sub:'Pogledajte svaki pokret, izaberite vežbe i podesite tajmere. Kada se oglasi alarm, aplikacija prelazi na sledeću vežbu.',exercises:'Vežbe',routine:'Vaš trening',restL:'Odmor između vežbi',noRest:'Bez odmora',seconds:'sekundi',rounds:'Runde',start:'Počni trening',test:'Isprobaj zvuk alarma',pause:'Pauza',resume:'Nastavi',skip:'Preskoči',back:'Nazad',add:'+10 s',end:'Završi trening',toRoutine:'Nazad na moj trening',shorten:'Skrati',lengthen:'Produži',up:'Pomeri gore',down:'Pomeri dole',remove:'Ukloni',empty:'Još nema vežbi. Dodirnite vežbu na listi da je dodate.',ready:'Pripremite se',work:'Vežbajte',rest:'Odmor',next:'Sledeće: ',lastOne:'Poslednja vežba!',soon:'Počinje uskoro',finished:'Gotovo',complete:'Trening je završen',
   count:(e,n)=>`Vežbe: ${e} · Runde: ${n}`,pos:(i,t,k,n)=>`Vežba ${i} od ${t}, runda ${k} od ${n}`,done:(c,t)=>`Završeni tajmeri: ${c}. Ukupno vreme: ${t}.`,'Front view':'Pogled spreda','Seen from above':'Pogled odozgo'}
 };
-const GROUPS_SR={Weights:'Vežbe s tegovima','Cardio equipment':'Kardio sprave i štapovi',Legs:'Noge','Chest and arms':'Grudi i ruke','Back and shoulders':'Leđa i ramena',Core:'Trup','Full body and cardio':'Celo telo i kardio'};
+const GROUPS_SR={Glutes:'Zadnjica',Weights:'Vežbe s tegovima','Cardio equipment':'Kardio sprave i štapovi',Legs:'Noge','Chest and arms':'Grudi i ruke','Back and shoulders':'Leđa i ramena',Core:'Trup','Full body and cardio':'Celo telo i kardio'};
 const SR={
+ frog:['Frog pumps','Na leđima, tabani spojeni, kolena u stranu, podižite kukove.'],hydrant:['Fire hydrants','Na sve četiri, podignite savijeno koleno u stranu. Na pola promenite.'],bulgarian:['Bugarski iskorak','Zadnje stopalo na klupi, spuštajte se pravo dole. Na pola promenite.'],bandwalk:['Bočno hodanje sa trakom','Ostanite u polučučnju i držite traku zategnutu.'],bandkick:['Kickback na sve četiri','Ispružite jednu nogu nazad i gore. Na pola promenite.'],sidelift:['Podizanje noge u stranu','Podignite ispruženu nogu u stranu. Na pola promenite.'],clam:['Clamshell','Na boku, stopala spojena, otvarajte gornje koleno. Na pola promenite.'],wallpush:['Sklekovi o zid','Šake na zidu, telo pravo, savijajte laktove.'],birddog:['Bird dog','Ispružite jednu ruku i suprotnu nogu, pa promenite.'],kneeplank:['Plank na kolenima','Na podlakticama i kolenima, telo ravno od glave do kolena.'],
+ donkey:['Zadnji zamah na sve četiri','Na sve četiri, gurajte petu uvis. Na pola promenite nogu.'],sglbridge:['Podizanje kukova na jednoj nozi','Jedna noga ispružena, kukovi ravni. Na pola promenite.'],sumo:['Sumo čučanj','Širok stav, prsti upolje, kolena prate prste.'],kickback:['Zanoženje stojeći','Držite se za stolicu, zanožite bez izvijanja leđa. Na pola promenite.'],legraise:['Odnoženje ležeći na boku','Polako podižite gornju nogu. Na pola promenite stranu.'],hipthrust:['Potisak kukovima s bučicom','Gornji deo leđa na stabilnoj klupi, teg na kukovima, stegnite na vrhu.'],
  goblet:['Goblet čučanj','Držite jednu bučicu na grudima i spustite se među pete.'],floorpress:['Potisak s poda bučicama','Lezite na leđa i gurajte dok ruke ne budu ispružene.'],row:['Veslanje u pretklonu','Pretklon iz kukova, ravna leđa, laktove vucite ka rebrima.'],press:['Potisak za ramena','Gurajte iznad glave bez izvijanja donjeg dela leđa.'],curl:['Pregib za biceps','Laktovi uz telo, spuštajte polako.'],triceps:['Triceps ekstenzija iznad glave','Laktovi gledaju gore. Pomeraju se samo podlaktice.'],rdl:['Rumunsko mrtvo dizanje','Blago savijena kolena, kukovi unazad, tegovi uz telo.'],raise:['Lateralno podizanje','Podižite u stranu do visine ramena, lakat blago savijen.'],
  trampoline:['Fitnes trambolina','Skačite nisko, mekih kolena, i ostanite blizu sredine podloge.'],
  stepper:['Steper','Stojte uspravno, gurajte celim stopalom i lagano se držite za rukohvat.'],elliptical:['Eliptični trenažer','Gurajte i vucite ručke, pete ostaju na pedalama.'],treadmill:['Traka za trčanje','Počnite polako pa ubrzajte. Gledajte napred, ne u stopala.'],nordic:['Nordijsko trčanje','Sa štapovima odgurnite se iza kuka, suprotna ruka i noga.'],
@@ -268,12 +330,13 @@ const exCue=id=>lang==='sr'?SR[id][1]:ALL[id].cue;
 </script>
 <script>
 const LIB={
- Weights:[['goblet','Goblet squat',40,'Hold one dumbbell at your chest and sit between your heels.'],['floorpress','Dumbbell floor press',40,'Lie on your back and press up until your arms are straight.'],['row','Bent-over row',40,'Hinge at the hips, flat back, pull elbows to your ribs.'],['press','Shoulder press',40,'Press overhead without arching your lower back.'],['curl','Biceps curl',40,'Keep elbows by your sides and lower slowly.'],['triceps','Overhead triceps extension',40,'Elbows point up. Only the forearms move.'],['rdl','Romanian deadlift',40,'Soft knees, push hips back, keep the weights close.'],['raise','Lateral raise',30,'Lift out to shoulder height with a slight elbow bend.']],
+ Weights:[['hipthrust','Dumbbell hip thrust',40,'Upper back on a sturdy bench, weight on your hips, squeeze at the top.'],['goblet','Goblet squat',40,'Hold one dumbbell at your chest and sit between your heels.'],['floorpress','Dumbbell floor press',40,'Lie on your back and press up until your arms are straight.'],['row','Bent-over row',40,'Hinge at the hips, flat back, pull elbows to your ribs.'],['press','Shoulder press',40,'Press overhead without arching your lower back.'],['curl','Biceps curl',40,'Keep elbows by your sides and lower slowly.'],['triceps','Overhead triceps extension',40,'Elbows point up. Only the forearms move.'],['rdl','Romanian deadlift',40,'Soft knees, push hips back, keep the weights close.'],['raise','Lateral raise',30,'Lift out to shoulder height with a slight elbow bend.']],
  'Cardio equipment':[['trampoline','Fitness trampoline',300,'Bounce low with soft knees and stay near the centre of the mat.'],['stepper','Stepper',300,'Stand tall, press through the whole foot and hold the rail lightly.'],['elliptical','Elliptical trainer',600,'Push and pull the handles, keep your heels on the pedals.'],['treadmill','Treadmill',600,'Start slowly, then build pace. Look ahead, not at your feet.'],['nordic','Nordic running',600,'With poles, push back past your hip, opposite arm and leg.']],
  Legs:[['squat','Bodyweight squats',45,'Feet shoulder width. Sit back and keep your chest up.'],['lunge','Reverse lunges',45,'Step back, lower both knees, alternate legs.'],['bridge','Glute bridges',40,'Drive through your heels and squeeze at the top.'],['wall','Wall sit',30,'Back flat on the wall, thighs near parallel.']],
- 'Chest and arms':[['push','Push-ups',40,'Body in one line. Drop to your knees if needed.'],['dips','Chair dips',30,'Use a sturdy chair. Elbows point straight back.'],['pike','Pike push-ups',30,'Hips high, lower your head between your hands.']],
+ Glutes:[['frog','Frog pumps',45,'Lie back, soles together, knees out, and lift your hips.'],['hydrant','Fire hydrants',60,'On all fours, lift a bent knee out to the side. Switch halfway.'],['bulgarian','Bulgarian split squat',60,'Back foot on a bench, lower straight down. Switch halfway.'],['bandwalk','Banded side walk',45,'Stay in a half squat and keep tension on the band.'],['bandkick','All-fours kickback',60,'Straighten one leg back and up. Switch halfway.'],['sidelift','All-fours leg raise to the side',60,'Lift a straight leg out to the side. Switch halfway.'],['clam','Clamshell',60,'Lie on your side, feet together, open the top knee. Switch halfway.'],['donkey','Donkey kicks',40,'On all fours, drive one heel up. Switch legs halfway.'],['sglbridge','Single-leg glute bridge',30,'One leg straight, keep hips level. Switch halfway.'],['sumo','Sumo squat',45,'Wide stance, toes turned out, knees follow toes.'],['kickback','Standing kickback',40,'Hold a chair, kick back without arching. Switch halfway.'],['legraise','Side-lying leg raise',40,'Lift the top leg slowly. Switch sides halfway.']],
+ 'Chest and arms':[['wallpush','Wall push-ups',45,'Hands on the wall, body straight, bend your elbows.'],['push','Push-ups',40,'Body in one line. Drop to your knees if needed.'],['dips','Chair dips',30,'Use a sturdy chair. Elbows point straight back.'],['pike','Pike push-ups',30,'Hips high, lower your head between your hands.']],
  'Back and shoulders':[['superman','Superman hold',30,'Lift arms and legs gently, eyes on the floor.'],['angels','Reverse snow angels',40,'Lie face down and sweep straight arms slowly.'],['circles','Arm circles',30,'Arms out wide, small circles, switch direction halfway.']],
- Core:[['plank','Plank',40,'Forearms down, brace your stomach, breathe.'],['bicycle','Bicycle crunches',40,'Elbow toward the opposite knee, slow and controlled.'],['deadbug','Dead bug',40,'Lower back stays on the floor as you extend.'],['side','Side plank',40,'Switch sides at the halfway point.']],
+ Core:[['birddog','Bird dog',60,'Reach one arm and the opposite leg, then switch.'],['kneeplank','Knee plank',20,'Forearms and knees down, straight line from head to knees.'],['plank','Plank',40,'Forearms down, brace your stomach, breathe.'],['bicycle','Bicycle crunches',40,'Elbow toward the opposite knee, slow and controlled.'],['deadbug','Dead bug',40,'Lower back stays on the floor as you extend.'],['side','Side plank',40,'Switch sides at the halfway point.']],
  'Full body and cardio':[['jacks','Jumping jacks',45,'Land softly and keep a steady rhythm.'],['climb','Mountain climbers',30,'Hands under shoulders, drive your knees in.'],['burpee','Burpees',30,'Squat, step or jump back, return, stand tall.'],['knees','High knees',30,'Run in place, knees to hip height.']]};
 const ALL={};const GEAR=new Set(LIB['Cardio equipment'].map(x=>x[0]));
 Object.values(LIB).flat().forEach(([id,name,secs,cue])=>ALL[id]={name,secs,cue});
@@ -283,7 +346,7 @@ let routine=['jacks','squat','push','angels','lunge','plank','bridge','climb'].m
 try{const d=JSON.parse(localStorage.getItem('fbit'));if(d){routine=d.routine.filter(r=>ALL[r.id]);$('rest').value=d.rest;$('rounds').value=d.rounds}}catch(e){}
 
 const BELL=new Set(LIB.Weights.map(x=>x[0]));
-const START_KG={goblet:8,floorpress:6,row:8,press:4,curl:4,triceps:4,rdl:10,raise:2};
+const START_KG={goblet:8,floorpress:6,row:8,press:4,curl:4,triceps:4,rdl:10,hipthrust:12,raise:2};
 const KGS=[1,2,3,4,5,6,7,8,9,10,12,14,16,18,20,22.5,25,27.5,30,32.5,35,37.5,40,45,50,55,60,70,80,90,100];
 let lastKg={};try{lastKg=JSON.parse(localStorage.getItem('fbit-kg'))||{}}catch(e){}
 const kgOf=r=>r.kg||lastKg[r.id]||START_KG[r.id];
@@ -348,12 +411,15 @@ $('test').onclick=()=>{unlock();alarm()};
 /* player */
 let steps=[],at=0,dur=0,left=0,endAt=0,paused=false,timer=null,lastSec=null,lock=null,started=0,completed=0;
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
-function build(){
-  const rest=+$('rest').value,n=+$('rounds').value,work=[];
-  for(let k=1;k<=n;k++)routine.forEach((r,i)=>work.push({type:'work',id:r.id,kg:BELL.has(r.id)?kgOf(r):0,secs:r.secs,label:t('pos')(i+1,routine.length,k,n)}));
+function withRests(work,rest){
   const out=[{type:'ready',id:work[0].id,kg:work[0].kg,secs:5,label:work[0].label}];
   work.forEach((w,i)=>{if(i&&rest)out.push({type:'rest',id:w.id,kg:w.kg,secs:rest,label:w.label});out.push(w)});
   return out;
+}
+function build(){
+  const n=+$('rounds').value,work=[];
+  for(let k=1;k<=n;k++)routine.forEach((r,i)=>work.push({type:'work',id:r.id,kg:BELL.has(r.id)?kgOf(r):0,secs:r.secs,label:t('pos')(i+1,routine.length,k,n)}));
+  return withRests(work,+$('rest').value);
 }
 function go(i){
   if(i>=steps.length)return finish();
@@ -378,8 +444,9 @@ function tick(){
   if(left<=0){const s=steps[at];if(s.type==='work'){completed++;alarm()}else tone(1320,0,.5);go(at+1)}else paint();
 }
 function show(on){$('player').hidden=!on;$('setup').hidden=on}
-function start(){
-  unlock();steps=build();completed=0;paused=false;started=Date.now();
+function start(){runSteps(build())}
+function runSteps(list){
+  unlock();steps=list;completed=0;paused=false;started=Date.now();
   ['clock','barwrap','keys','demo','view','load'].forEach(i=>$(i).hidden=false);$('end').textContent=t('end');
   show(true);go(0);clearInterval(timer);timer=setInterval(tick,200);awake();
 }
@@ -405,43 +472,55 @@ function applyLang(){
   document.querySelectorAll('[data-group]').forEach(n=>n.textContent=lang==='sr'?GROUPS_SR[n.dataset.group]:n.dataset.group);
   document.querySelectorAll('[data-id]').forEach(b=>b.querySelector('span').textContent=exName(b.dataset.id));
   [...$('rest').options].forEach(o=>o.textContent=+o.value?o.value+' '+t('seconds'):t('noRest'));
-  draw();drawWeek();drawGuide();
+  draw();drawWeek();drawGuide();if(typeof drawMeals==='function')drawMeals();if(typeof drawHome==='function')drawHome();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('fbit-lang',lang)}catch(e){}applyLang()});
 </script>
 <script>
-Object.assign(T.en,{th_auto:'Auto',th_light:'Light',th_dark:'Dark',soundL:'Alarm sound',s_beeps:'Beeps',s_bell:'Boxing bell',s_whistle:'Whistle',s_digital:'Digital watch',s_gong:'Gong',s_siren:'Siren',s_melody:'Victory melody',weight:'Weight (each dumbbell)',f_all:'All',f_body:'Bodyweight',f_weights:'Weights',f_cardio:'Cardio machines',tabWorkout:'Workout',tabPlan:'Weekly plan',planSub:'Open a day to change its focus, exercises or times. Then load it into the workout timer.',reset:'Reset the week',resetSure:'Tap again to reset',guide:'Muscle group guide',health:'This is a general plan. Start easy, stop if something hurts, and check with a doctor first if you have a health condition.',focus:'Focus for this day',addEx:'+ Add an exercise',use:'Use this day in the workout',today:'Today',restDay:'Rest day. Recover, or take an easy walk.',min:'min',inApp:'Exercises in this app',gear:'Equipment and machines'});
-Object.assign(T.sr,{th_auto:'Auto',th_light:'Svetla',th_dark:'Tamna',soundL:'Zvuk alarma',s_beeps:'Bipovi',s_bell:'Boksersko zvono',s_whistle:'Pištaljka',s_digital:'Digitalni sat',s_gong:'Gong',s_siren:'Sirena',s_melody:'Pobednička melodija',weight:'Težina (po bučici)',f_all:'Sve',f_body:'Bez opreme',f_weights:'Tegovi',f_cardio:'Kardio sprave',tabWorkout:'Trening',tabPlan:'Nedeljni plan',planSub:'Otvorite dan da promenite fokus, vežbe ili vreme. Zatim ga učitajte u tajmer za trening.',reset:'Vrati početnu nedelju',resetSure:'Dodirnite ponovo za potvrdu',guide:'Vodič po grupama mišića',health:'Ovo je opšti plan. Počnite lagano, stanite ako nešto boli, a ako imate zdravstveni problem, prvo se posavetujte s lekarom.',focus:'Fokus za ovaj dan',addEx:'+ Dodaj vežbu',use:'Koristi ovaj dan za trening',today:'Danas',restDay:'Dan odmora. Oporavite se ili lagano prošetajte.',min:'min',inApp:'Vežbe u aplikaciji',gear:'Sprave i oprema'});
+Object.assign(T.en,{startDay:'Start this day',tabHome:'My plan',s_prot:'protein',th_auto:'Auto',th_light:'Light',th_dark:'Dark',soundL:'Alarm sound',s_beeps:'Beeps',s_bell:'Boxing bell',s_whistle:'Whistle',s_digital:'Digital watch',s_gong:'Gong',s_siren:'Siren',s_melody:'Victory melody',weight:'Weight (each dumbbell)',f_all:'All',f_body:'Bodyweight',f_weights:'Weights',f_cardio:'Cardio machines',tabWorkout:'Workout',tabPlan:'Weekly plan',planSub:'Open a day to change its focus, exercises, weights or times, then start it. The four plan days run 2 sets in program week 1 and 3 sets after that; set the week on My plan.',reset:'Reset the week',resetSure:'Tap again to reset',guide:'Muscle group guide',health:'This is a general plan. Start easy, stop if something hurts, and check with a doctor first if you have a health condition.',focus:'Focus for this day',addEx:'+ Add an exercise',use:'Use this day in the workout',today:'Today',restDay:'Rest day. Recover, or take an easy walk.',min:'min',inApp:'Exercises in this app',gear:'Equipment and machines'});
+Object.assign(T.sr,{startDay:'Pokreni ovaj dan',tabHome:'Moj plan',s_prot:'proteina',th_auto:'Auto',th_light:'Svetla',th_dark:'Tamna',soundL:'Zvuk alarma',s_beeps:'Bipovi',s_bell:'Boksersko zvono',s_whistle:'Pištaljka',s_digital:'Digitalni sat',s_gong:'Gong',s_siren:'Sirena',s_melody:'Pobednička melodija',weight:'Težina (po bučici)',f_all:'Sve',f_body:'Bez opreme',f_weights:'Tegovi',f_cardio:'Kardio sprave',tabWorkout:'Trening',tabPlan:'Nedeljni plan',planSub:'Otvorite dan da promenite fokus, vežbe, tegove ili vreme, pa ga pokrenite. Četiri dana plana imaju 2 serije u 1. nedelji programa, a zatim 3; nedelju birate u delu Moj plan.',reset:'Vrati početnu nedelju',resetSure:'Dodirnite ponovo za potvrdu',guide:'Vodič po grupama mišića',health:'Ovo je opšti plan. Počnite lagano, stanite ako nešto boli, a ako imate zdravstveni problem, prvo se posavetujte s lekarom.',focus:'Fokus za ovaj dan',addEx:'+ Dodaj vežbu',use:'Koristi ovaj dan za trening',today:'Danas',restDay:'Dan odmora. Oporavite se ili lagano prošetajte.',min:'min',inApp:'Vežbe u aplikaciji',gear:'Sprave i oprema'});
 const DAYS={en:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],sr:['Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota','Nedelja']};
 const FOCUS={
- legs:{en:'Legs and glutes',sr:'Noge i zadnjica',ex:['stepper','goblet','rdl','lunge','bridge','wall']},
+ p1:{en:'Glutes and hamstrings',sr:'Zadnjica i zadnja loža',ex:[['hipthrust',45,5],['rdl',45,2],['bridge',45,0,1],['donkey',60,0,1],['hydrant',60,0,1],['frog',45],['treadmill',900]]},
+ p2:{en:'Full body and cardio',sr:'Celo telo i kardio',ex:[['goblet',45,5],['row',45,2],['lunge',60],['press',45,2],['wallpush',45],['deadbug',60],['elliptical',900]]},
+ p3:{en:'Thighs and glutes',sr:'Butine i zadnjica',ex:[['sumo',45,5],['bulgarian',60],['bandwalk',45,0,1],['bandkick',60,0,1],['sidelift',60],['clam',60,0,1],['stepper',600]]},
+ p4:{en:'Core, full body and cardio',sr:'Stomak, celo telo i kardio',ex:[['goblet',45,5],['row',45,2],['bridge',45],['birddog',60],['kneeplank',20],['deadbug',60],['trampoline',900]]},
+ legs:{en:'Legs and glutes',sr:'Noge i zadnjica',ex:['stepper','goblet','hipthrust','rdl','lunge','bridge','donkey','kickback','legraise','wall']},
  chest:{en:'Chest and arms',sr:'Grudi i ruke',ex:['jacks','floorpress','push','curl','triceps','dips','plank']},
  cardio:{en:'Cardio',sr:'Kardio',ex:['treadmill','elliptical','nordic']},
  back:{en:'Back and shoulders',sr:'Leđa i ramena',ex:['elliptical','row','press','raise','superman','angels']},
  core:{en:'Core',sr:'Trup',ex:['plank','bicycle','deadbug','side','climb']},
- full:{en:'Full body',sr:'Celo telo',ex:['jacks','goblet','push','row','press','lunge','plank','burpee']},
+ full:{en:'Full body',sr:'Celo telo',ex:['jacks','goblet','push','row','sumo','press','lunge','plank','burpee']},
  rest:{en:'Rest',sr:'Odmor',ex:[]}};
 const MUSCLES=[
  ['Legs','Noge',['squat','lunge','wall','goblet'],'Leg press, leg extension, leg curl, stepper, treadmill','Nožni potisak, ekstenzija nogu, fleksija nogu, steper, traka za trčanje'],
- ['Glutes','Zadnjica',['bridge','lunge','squat','rdl'],'Barbell hip thrust, cable kickback, stepper, treadmill on an incline','Potisak kukovima sa šipkom, zanoženje na sajli, steper, traka pod nagibom'],
+ ['Glutes','Zadnjica',['bridge','sglbridge','donkey','kickback','legraise','sumo','hipthrust','lunge','squat','rdl'],'Barbell hip thrust, cable kickback, stepper, treadmill on an incline','Potisak kukovima sa šipkom, zanoženje na sajli, steper, traka pod nagibom'],
  ['Chest','Grudi',['push','floorpress'],'Chest press machine, pec deck, dumbbells and a bench','Sprava za potisak s grudi, pek dek, bučice i klupa'],
  ['Back','Leđa',['superman','angels','row','rdl'],'Lat pulldown, seated row, rowing machine, resistance band','Lat mašina, veslanje sedeći, veslački ergometar, elastična traka'],
  ['Shoulders','Ramena',['pike','circles','angels','press','raise'],'Shoulder press machine, dumbbells, resistance band','Sprava za potisak za ramena, bučice, elastična traka'],
  ['Arms','Ruke',['dips','push','curl','triceps'],'Dumbbells for curls, triceps cable pushdown, resistance band','Bučice za biceps, triceps na sajli, elastična traka'],
  ['Core','Trup',['plank','bicycle','deadbug','side'],'Ab wheel, cable machine, back extension bench','Točak za trbušnjake, sajla, klupa za leđnu ekstenziju'],
  ['Heart and lungs','Srce i pluća',['trampoline','jacks','climb','burpee','knees'],'Fitness trampoline, treadmill, elliptical trainer, stepper, Nordic poles, exercise bike','Fitnes trambolina, traka za trčanje, eliptični trenažer, steper, nordijski štapovi, sobni bicikl']];
-const items=ids=>ids.map(id=>({id,secs:ALL[id].secs}));
-const freshWeek=()=>['legs','chest','cardio','back','core','full','rest'].map(f=>({focus:f,list:items(FOCUS[f].ex)}));
+const items=ids=>ids.map(x=>{if(typeof x==='string')return{id:x,secs:ALL[x].secs};const[id,secs,kg,band]=x;return{id,secs,...(kg?{kg}:{}),...(band?{band}:{})}});
+const setsNow=()=>{try{return +localStorage.getItem('fbit-week')>1?3:2}catch(e){return 2}};
+const isPlan=d=>/^p\d/.test(d.focus);
+function planWork(d){
+  const work=[],floor=d.list.filter(r=>!GEAR.has(r.id)),n=typeof progWeek==='number'?(progWeek>1?3:2):setsNow();
+  const add=(r,label)=>work.push({type:'work',id:r.id,secs:r.secs,kg:r.kg||(BELL.has(r.id)?kgOf(r):0),label});
+  floor.forEach((r,i)=>{for(let k=1;k<=n;k++)add(r,INFO[lang].set(i+1,floor.length,k,n))});
+  d.list.filter(r=>GEAR.has(r.id)).forEach(r=>add(r,lang==='sr'?'Kardio':'Cardio'));
+  return work;
+}
+const freshWeek=()=>['p1','p2','rest','p3','rest','p4','rest'].map(f=>({focus:f,list:items(FOCUS[f].ex)}));
 let week=freshWeek();
-try{const w=JSON.parse(localStorage.getItem('fbit-plan'));if(w&&w.length===7)week=w.map(d=>({focus:FOCUS[d.focus]?d.focus:'rest',list:d.list.filter(r=>ALL[r.id])}))}catch(e){}
-const OLD={legs:'stepper,squat,lunge,bridge,wall',chest:'jacks,push,dips,pike,plank',back:'elliptical,superman,angels,circles,pike',full:'jacks,squat,push,angels,lunge,plank,burpee'};
-week.forEach(d=>{if(OLD[d.focus]===d.list.map(r=>r.id).join()&&d.list.every(r=>r.secs===ALL[r.id].secs))d.list=items(FOCUS[d.focus].ex)});
+try{const w=JSON.parse(localStorage.getItem('fbit-plan2'));if(w&&w.length===7)week=w.map(d=>({focus:FOCUS[d.focus]?d.focus:'rest',list:d.list.filter(r=>ALL[r.id])}))}catch(e){}
 const today=(new Date().getDay()+6)%7,open=new Set([today]);
-function savePlan(){try{localStorage.setItem('fbit-plan',JSON.stringify(week))}catch(e){}}
+function savePlan(){try{localStorage.setItem('fbit-plan2',JSON.stringify(week))}catch(e){}}
 function drawWeek(){
   $('week').replaceChildren(...week.map((d,i)=>{
     const change=()=>{savePlan();drawWeek()};
-    const mins=Math.ceil(d.list.reduce((a,r)=>a+r.secs,0)/60);
+    const n=isPlan(d)?(setsNow()):1,steps_=d.list.reduce((a,r)=>a+(GEAR.has(r.id)?1:n),0);
+    const mins=Math.ceil((d.list.reduce((a,r)=>a+r.secs*(GEAR.has(r.id)?1:n),0)+(isPlan(d)?+$('rest').value*Math.max(0,steps_-1):0))/60);
     const box=el('details',{open:open.has(i),className:i===today?'today':''});
     box.ontoggle=()=>box.open?open.add(i):open.delete(i);
     const sum=el('summary',{},el('b',{textContent:DAYS[lang][i]}),el('span',{textContent:FOCUS[d.focus][lang]+(mins?` · ${mins} ${t('min')}`:'')}));
@@ -450,13 +529,13 @@ function drawWeek(){
     sel.value=d.focus;sel.setAttribute('aria-label',t('focus'));
     sel.onchange=()=>{d.focus=sel.value;d.list=items(FOCUS[sel.value].ex);change()};
     const list=el('ol',{},...d.list.map((r,j)=>{const name=exName(r.id),g=GEAR.has(r.id),step=g?60:5,lo=g?60:10,hi=g?3600:600;
-      return el('li',{},el('div',{className:'name'},figure(r.id),el('span',{textContent:name})),
+      return el('li',{},el('div',{className:'name'},figure(r.id),el('span',{textContent:name+(r.band?(lang==='sr'?' (sa trakom)':' (with band)'):'')})),
         el('div',{className:'ctl'},
           btn('−',`${t('shorten')}: ${name}`,()=>{r.secs=Math.max(lo,r.secs-step);change()},r.secs<=lo),
           el('span',{className:'val',textContent:fmt(r.secs)}),
           btn('+',`${t('lengthen')}: ${name}`,()=>{r.secs=Math.min(hi,r.secs+step);change()},r.secs>=hi),
           Object.assign(btn(t('remove'),`${t('remove')}: ${name}`,()=>{d.list.splice(j,1);change()}),{className:'rm'})),
-        ...(BELL.has(r.id)?[weightPick(r,`dkg${i}-${j}`,()=>{savePlan();drawWeek()})]:[]))}));
+        ...(BELL.has(r.id)||r.kg?[weightPick(r,`dkg${i}-${j}`,()=>{savePlan();drawWeek()})]:[]))}));
     const add=el('select',{id:'add'+i},el('option',{value:'',textContent:t('addEx')}),
       ...Object.entries(LIB).map(([g,l])=>el('optgroup',{label:lang==='sr'?GROUPS_SR[g]:g},...l.filter(x=>!d.list.some(r=>r.id===x[0])).map(x=>el('option',{value:x[0],textContent:exName(x[0])})))));
     add.setAttribute('aria-label',t('addEx'));
@@ -464,7 +543,8 @@ function drawWeek(){
     const body=el('div',{className:'day'},sel);
     if(d.list.length)body.append(list);else body.append(el('p',{textContent:t('restDay')}));
     body.append(add);
-    if(d.list.length)body.append(el('button',{type:'button',className:'go',textContent:t('use'),onclick:()=>{
+    if(d.list.length)body.append(el('button',{type:'button',className:'go',textContent:isPlan(d)?t('startDay'):t('use'),onclick:()=>{
+      if(isPlan(d)){const w=planWork(d);if(w.length)runSteps(withRests(w,+$('rest').value));return}
       routine=d.list.map(r=>({...r}));if(routine.some(r=>GEAR.has(r.id)))$('rounds').value='1';
       draw();tab('workout');scrollTo(0,0)}}));
     box.append(sum,body);return box;
@@ -485,7 +565,7 @@ function drawGuide(){
     el('h4',{textContent:t('gear')}),el('p',{textContent:sr?gearSr:gear}))));
 }
 function tab(name){
-  for(const n of['workout','plan'])$('tab-'+n).hidden=n!==name;
+  for(const n of['workout','plan','meals','home'])$('tab-'+n).hidden=n!==name;
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===name));
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
@@ -502,6 +582,120 @@ theme(savedTheme);
 tab('workout');
 applyLang();
 requestAnimationFrame(animate);
+</script>
+<script>
+Object.assign(T.en,{tabMeals:'Meal plan',mealSub:'Open a day to swap meals, change grams, or add and remove foods. The totals update as you go.',weekAvg:'Week average per day',dayTot:'Day total',perDay:'Protein by day',mealReset:'Reset the meal plan',choose:'Choose a meal',custom:'Your own mix',addFood:'+ Add a food',grams:'grams',mealNote:'Nutrient figures are approximate estimates and vary by brand and cooking. Percentages use the FDA Daily Values for a 2,000 calorie diet, which are general label references and not a personal target. This plan does not account for allergies or health conditions; a doctor or dietitian can tailor it.'});
+Object.assign(T.sr,{tabMeals:'Ishrana',mealSub:'Otvorite dan da zamenite obroke, promenite grame ili dodate i uklonite namirnice. Zbirovi se odmah ažuriraju.',weekAvg:'Nedeljni prosek po danu',dayTot:'Ukupno za dan',perDay:'Proteini po danima',mealReset:'Vrati početni jelovnik',choose:'Izaberite obrok',custom:'Vaša kombinacija',addFood:'+ Dodaj namirnicu',grams:'grama',mealNote:'Vrednosti hranljivih materija su približne procene i zavise od proizvođača i pripreme. Procenti su prema FDA dnevnim vrednostima za ishranu od 2.000 kalorija; to su opšte referentne vrednosti sa deklaracija, a ne lični cilj. Plan ne uzima u obzir alergije ni zdravstvene probleme; lekar ili nutricionista može da ga prilagodi.'});
+/* per 100 g: kcal, protein, carbs, fat, fibre, calcium, iron, magnesium, potassium */
+const FOOD={
+ oats:['Oats (dry)','Ovsene pahuljice',[389,16.9,66,6.9,10.6,54,4.7,177,429]],milk:['Milk 2%','Mleko 2%',[50,3.3,4.8,2,0,120,0,11,150]],yogurt:['Greek yogurt','Grčki jogurt',[73,10,3.9,1.9,0,115,.1,11,141]],cottage:['Fresh cheese','Sitan sir',[98,11,3.4,4.3,0,83,.1,8,104]],cheese:['White brined cheese','Beli sir',[264,14,4,21,0,490,.7,19,62]],egg:['Eggs','Jaja',[143,12.6,.7,9.5,0,56,1.8,12,138]],
+ bread:['Wholemeal bread','Integralni hleb',[247,13,41,3.4,7,107,2.5,82,254]],rice:['Brown rice (cooked)','Integralni pirinač (kuvan)',[112,2.6,24,.9,1.8,10,.4,44,43]],pasta:['Wholemeal pasta (cooked)','Integralna testenina (kuvana)',[124,5.3,27,.5,4,15,1.3,42,44]],potato:['Potatoes (boiled)','Krompir (kuvan)',[87,1.9,20,.1,1.8,5,.3,22,379]],
+ chicken:['Chicken breast (cooked)','Pileće grudi (pečene)',[165,31,0,3.6,0,15,1,29,256]],turkey:['Turkey breast (cooked)','Ćureće grudi (pečene)',[147,30,0,2.1,0,12,1.4,32,249]],beef:['Lean beef (cooked)','Posna junetina (pečena)',[217,26,0,12,0,18,2.6,21,318]],salmon:['Salmon (cooked)','Losos (pečen)',[206,22,0,12,0,15,.3,30,384]],tuna:['Tuna in water','Tunjevina u vodi',[116,26,0,.8,0,11,1.5,27,237]],
+ beans:['White beans (cooked)','Pasulj (kuvan)',[139,9.7,25,.4,6.3,90,3.7,63,561]],lentils:['Lentils (cooked)','Sočivo (kuvano)',[116,9,20,.4,7.9,19,3.3,36,369]],
+ spinach:['Spinach','Spanać',[23,2.9,3.6,.4,2.2,99,2.7,79,558]],broccoli:['Broccoli (cooked)','Brokoli (kuvan)',[35,2.4,7.2,.4,3.3,40,.7,21,293]],tomato:['Tomato','Paradajz',[18,.9,3.9,.2,1.2,10,.3,11,237]],cucumber:['Cucumber','Krastavac',[15,.7,3.6,.1,.5,16,.3,13,147]],pepper:['Red pepper','Crvena paprika',[31,1,6,.3,2.1,7,.4,12,211]],cabbage:['Cabbage','Kupus',[25,1.3,5.8,.1,2.5,40,.5,12,170]],
+ banana:['Banana','Banana',[89,1.1,23,.3,2.6,5,.3,27,358]],apple:['Apple','Jabuka',[52,.3,14,.2,2.4,6,.1,5,107]],berries:['Berries','Bobičasto voće',[50,.9,12,.4,3.5,15,.5,12,120]],
+ almonds:['Almonds','Bademi',[579,21,22,50,12.5,269,3.7,270,733]],walnuts:['Walnuts','Orasi',[654,15,14,65,6.7,98,2.9,158,441]],oil:['Olive oil','Maslinovo ulje',[884,0,0,100,0,1,.6,0,1]],honey:['Honey','Med',[304,.3,82,0,.2,6,.4,2,52]]};
+const m=(en,sr,s)=>({en,sr,items:s.split(' ').map(x=>{const[f,g]=x.split(':');return[f,+g]})});
+const MEALS={
+ b:{oatm:m('Oatmeal with fruit and nuts','Ovsena kaša s voćem i orasima','oats:70 milk:250 banana:100 walnuts:20'),eggs:m('Eggs on wholemeal toast','Jaja na integralnom hlebu','egg:120 bread:80 tomato:120'),yog:m('Yogurt bowl','Činija s jogurtom','yogurt:250 oats:40 berries:120 honey:15'),cheese:m('Cheese and vegetables','Sir i povrće','cheese:60 bread:80 cucumber:100 pepper:80')},
+ l:{chick:m('Chicken, rice and broccoli','Piletina, pirinač i brokoli','chicken:150 rice:200 broccoli:150 oil:10'),beans:m('Bean stew with salad','Pasulj sa salatom','beans:300 bread:60 cabbage:150 cheese:30 oil:10'),pasta:m('Tuna pasta','Testenina s tunjevinom','pasta:220 tuna:120 tomato:150 oil:10'),beef:m('Beef with potatoes','Junetina s krompirom','beef:140 potato:250 pepper:100 oil:8'),lent:m('Lentil soup and bread','Čorba od sočiva i hleb','lentils:300 bread:60 spinach:80 oil:10')},
+ d:{salmon:m('Salmon with potatoes','Losos s krompirom','salmon:140 potato:200 spinach:120 oil:5'),turkey:m('Turkey salad','Salata s ćuretinom','turkey:130 tomato:150 cucumber:150 bread:60 cheese:40 oil:10'),omel:m('Spinach omelette','Omlet sa spanaćem','egg:150 spinach:120 cheese:30 bread:50'),fresh:m('Fresh cheese salad','Salata sa sitnim sirom','cottage:200 tomato:150 pepper:100 bread:60 oil:8'),chicks:m('Chicken and vegetables','Piletina s povrćem','chicken:130 broccoli:200 pepper:100 rice:120 oil:8')},
+ s:{fruit:m('Apple and almonds','Jabuka i bademi','apple:180 almonds:30 milk:250'),ysnack:m('Yogurt and banana','Jogurt i banana','yogurt:170 banana:100'),berry:m('Fresh cheese and berries','Sitan sir i voće','cottage:150 berries:100 honey:10'),toast:m('Toast with egg','Hleb s jajetom','bread:40 egg:60')}};
+const SLOTS={b:['Breakfast','Doručak'],l:['Lunch','Ručak'],d:['Dinner','Večera'],s:['Snack','Užina']};
+const NUT=[['Calories','Kalorije','kcal',2000],['Protein','Proteini','g',50],['Carbohydrate','Ugljeni hidrati','g',275],['Fat','Masti','g',78],['Fibre','Vlakna','g',28],['Calcium','Kalcijum','mg',1300],['Iron','Gvožđe','mg',18],['Magnesium','Magnezijum','mg',420],['Potassium','Kalijum','mg',4700]];
+const meal=(s,k)=>({meal:k,items:MEALS[s][k].items.map(x=>[...x])});
+const freshMeals=()=>['oatm chick salmon fruit','eggs beans turkey ysnack','yog pasta omel fruit','oatm beef fresh berry','cheese lent chicks ysnack','yog chick omel toast','eggs beef salmon berry'].map(r=>{const[b,l,d,s]=r.split(' ');return{b:meal('b',b),l:meal('l',l),d:meal('d',d),s:meal('s',s)}});
+let menu=freshMeals();
+try{const v=JSON.parse(localStorage.getItem('fbit-meals'));if(v&&v.length===7&&v.every(d=>Object.keys(SLOTS).every(k=>d[k].items.every(x=>FOOD[x[0]]))))menu=v}catch(e){}
+const openMeals=new Set([today]);
+const li_=()=>lang==='sr'?1:0;
+const total=items=>items.reduce((a,[f,g])=>a.map((v,i)=>v+FOOD[f][2][i]*g/100),NUT.map(()=>0));
+const dayTotal=d=>total(Object.values(d).flatMap(x=>x.items));
+const num=v=>Math.round(v).toLocaleString(lang==='sr'?'sr-Latn':'en');
+function stats(v){return el('div',{className:'stats'},...NUT.map((n,i)=>{const pct=Math.round(100*v[i]/n[3]),bar=el('i');bar.style.width=Math.min(100,pct)+'%';
+  return el('div',{},el('div',{className:'row'},el('span',{textContent:n[li_()]}),el('span',{textContent:`${num(v[i])} ${n[2]} · ${pct}%`})),el('div',{className:'meter'},bar))}))}
+function drawMeals(){
+  const save=()=>{try{localStorage.setItem('fbit-meals',JSON.stringify(menu))}catch(e){}drawMeals()};
+  const days=menu.map(dayTotal),top=Math.max(...days.map(v=>v[1]),1);
+  $('avg').replaceChildren(el('h3',{textContent:t('weekAvg')}),stats(NUT.map((_,i)=>days.reduce((a,v)=>a+v[i],0)/7)),
+    el('h3',{textContent:t('perDay')}),...days.map((v,i)=>{const bar=el('i');bar.style.width=100*v[1]/top+'%';return el('div',{className:'pday'},el('span',{textContent:DAYS[lang][i].slice(0,3)}),el('div',{className:'meter'},bar),el('span',{textContent:num(v[1])+' g'}))}));
+  $('menu').replaceChildren(...menu.map((d,i)=>{
+    const box=el('details',{open:openMeals.has(i),className:i===today?'today':''});
+    box.ontoggle=()=>box.open?openMeals.add(i):openMeals.delete(i);
+    const sum=el('summary',{},el('b',{textContent:DAYS[lang][i]}),el('span',{textContent:`${num(days[i][0])} kcal · ${t('s_prot')} ${num(days[i][1])} g`}));
+    if(i===today)sum.append(el('span',{className:'tag',textContent:t('today')}));
+    const body=el('div',{className:'day'});
+    for(const s of Object.keys(SLOTS)){
+      const slot=d[s],v=total(slot.items);
+      const pick=el('select',{id:`meal${i}${s}`},...Object.entries(MEALS[s]).map(([k,x])=>el('option',{value:k,textContent:x[lang]})));
+      if(!slot.meal)pick.append(el('option',{value:'',textContent:t('custom')}));
+      pick.value=slot.meal;pick.setAttribute('aria-label',`${t('choose')}: ${SLOTS[s][li_()]}`);
+      pick.onchange=()=>{if(pick.value){d[s]=meal(s,pick.value);save()}};
+      const rows=slot.items.map(([f,g],j)=>{const inp=el('input',{id:`g${i}${s}${j}`,type:'number',min:0,max:2000,step:5,value:g,inputMode:'numeric'});
+        inp.setAttribute('aria-label',`${FOOD[f][li_()]}, ${t('grams')}`);
+        inp.onchange=()=>{slot.items[j][1]=Math.min(2000,Math.max(0,+inp.value||0));slot.meal='';save()};
+        return el('div',{className:'food'},el('span',{textContent:FOOD[f][li_()]}),inp,el('span',{textContent:'g'}),btn('×',`${t('remove')}: ${FOOD[f][li_()]}`,()=>{slot.items.splice(j,1);slot.meal='';save()}))});
+      const add=el('select',{id:`food${i}${s}`},el('option',{value:'',textContent:t('addFood')}),...Object.entries(FOOD).map(([k,x])=>el('option',{value:k,textContent:x[li_()]})));
+      add.setAttribute('aria-label',t('addFood'));
+      add.onchange=()=>{if(add.value){slot.items.push([add.value,100]);slot.meal='';save()}};
+      body.append(el('div',{className:'meal'},el('h4',{textContent:`${SLOTS[s][li_()]} · ${num(v[0])} kcal · ${num(v[1])} g ${t('s_prot')}`}),pick,...rows,add));
+    }
+    body.append(el('h4',{textContent:t('dayTot')}),stats(days[i]));
+    box.append(sum,body);return box;
+  }));
+}
+let mealArmed=false;
+$('mealReset').onclick=()=>{if(!mealArmed){mealArmed=true;$('mealReset').textContent=t('resetSure');return}mealArmed=false;menu=freshMeals();try{localStorage.removeItem('fbit-meals')}catch(e){}$('mealReset').textContent=t('mealReset');drawMeals()};
+applyLang();
+</script>
+<script>
+/* id, sr name, en name, reps, kg, band, per side note, seconds per set */
+const HOME=[
+ {sr:'1. DAN – PONEDELJAK',en:'DAY 1 – MONDAY',tsr:'Zadnjica i zadnja loža',ten:'Glutes and hamstrings',color:'#d81b72',cardio:['treadmill',15,'Kardio na kraju: 12–15 min','Finisher cardio: 12–15 min','hodanje na traci ili trambolina','treadmill walk or trampoline'],ex:[
+  ['hipthrust','Hip thrust sa tegom','Dumbbell hip thrust','3 × 15',5],['rdl','Rumunsko mrtvo dizanje','Romanian deadlift','3 × 12',2],['bridge','Glute bridge sa trakom','Banded glute bridge','3 × 15',0,1],
+  ['donkey','Donkey kicks sa trakom','Banded donkey kicks','3 × 12',0,1,'leg',60],['hydrant','Fire hydrants sa trakom','Banded fire hydrants','2 × 15',0,1,'leg',60],['frog','Frog pumps','Frog pumps','2 × 20']]},
+ {sr:'2. DAN – UTORAK',en:'DAY 2 – TUESDAY',tsr:'Celo telo i kardio',ten:'Full body and cardio',color:'#6a35a8',cardio:['elliptical',15,'Kardio: 15–20 min','Cardio: 15–20 min','eliptik ili traka','elliptical or treadmill'],ex:[
+  ['goblet','Goblet čučanj','Goblet squat','3 × 12',5],['row','Veslanje','Bent-over row','3 × 12',2],['lunge','Iskorak unazad','Reverse lunge','2 × 10',0,0,'leg',60],
+  ['press','Potisak tegova iznad glave','Overhead press','2 × 12',2],['wallpush','Sklekovi o zid','Wall push-ups','2 × 12'],['deadbug','Dead bug','Dead bug','2 × 10',0,0,'side',60]]},
+ {sr:'3. DAN – ČETVRTAK',en:'DAY 3 – THURSDAY',tsr:'Butine i zadnjica',ten:'Thighs and glutes',color:'#2e7d32',cardio:['stepper',10,'Steper: 10 min','Stepper: 10 min','umeren tempo','moderate pace'],ex:[
+  ['sumo','Sumo čučanj','Sumo squat','3 × 12',5],['bulgarian','Bugarski iskorak','Bulgarian split squat','2 × 8',0,0,'leg',60],['bandwalk','Bočno hodanje sa trakom','Banded side walk','3 × 12',0,1,'steps'],
+  ['bandkick','Kickback sa trakom','Banded kickback','3 × 15',0,1,'leg',60],['sidelift','Podizanje noge u stranu','Leg raise to the side','2 × 15',0,0,'leg',60],['clam','Clamshell sa trakom','Banded clamshell','2 × 15',0,1,'side',60]]},
+ {sr:'4. DAN – SUBOTA',en:'DAY 4 – SATURDAY',tsr:'Stomak, celo telo i kardio',ten:'Core, full body and cardio',color:'#d35400',cardio:['trampoline',15,'Kardio: 15–20 min','Cardio: 15–20 min','traka, eliptik ili trambolina','treadmill, elliptical or trampoline'],ex:[
+  ['goblet','Čučanj','Squat','3 × 12',5],['row','Veslanje','Bent-over row','2 × 12',2],['bridge','Glute bridge','Glute bridge','2 × 15'],
+  ['birddog','Bird dog','Bird dog','2 × 10',0,0,'side',60],['kneeplank','Plank na kolenima','Knee plank','3 × 20 sek',0,0,'',20],['deadbug','Dead bug','Dead bug','2 × 10',0,0,'side',60]]}];
+const INFO={
+ sr:{title:'Moj kućni plan vežbanja',tag:'Zategnuto telo, jača zadnjica, manje masnoće!',facts:['Trening kod kuće','45–60 minuta','4 dana nedeljno','Postepeno napredovanje'],note:{leg:'(po nozi)',side:'(po strani)',steps:'(koraka)'},go:'Pokreni ovaj dan',week:'Nedelja u programu',
+  boxes:[['Kako pravilno izvoditi vežbe?',['Drži leđa ravno i zategni stomak.','Kontroliši pokrete, bez naglih trzajeva.','Stisni mišiće na vrhu pokreta.','Diši pravilno.']],['Tvoja oprema',['Tegovi: 2 kg i 5 kg','Elastične trake','Roler za stomak (kasnije)']],['Plan napredovanja (4 nedelje)',['1. nedelja: upoznaj vežbe, radi 2 serije.','2. nedelja: povećaj na 3 serije.','3. nedelja: dodaj 1–2 ponavljanja.','4. nedelja: povećaj otpor trake ili težinu.']],['Važni saveti',['Pij dovoljno vode.','Jedi balansirano (proteini, povrće, voće).','Spavaj 7–9 h.','Budi dosledna.','Uživaj u procesu!']]],foot:'Malo po malo – do velikih rezultata!',set:(i,n,k,s)=>`Vežba ${i} od ${n}, serija ${k} od ${s}`},
+ en:{title:'My home workout plan',tag:'A toned body, stronger glutes, less fat!',facts:['Train at home','45–60 minutes','4 days a week','Gradual progress'],note:{leg:'(each leg)',side:'(each side)',steps:'(steps)'},go:'Start this day',week:'Program week',
+  boxes:[['How to do the exercises well',['Keep your back flat and brace your stomach.','Control each move, no jerking.','Squeeze the muscles at the top.','Breathe steadily.']],['Your equipment',['Dumbbells: 2 kg and 5 kg','Resistance bands','Ab roller (later)']],['4-week progression',['Week 1: learn the moves, do 2 sets.','Week 2: go up to 3 sets.','Week 3: add 1–2 reps.','Week 4: use a stronger band or more weight.']],['Tips',['Drink enough water.','Eat balanced meals (protein, vegetables, fruit).','Sleep 7–9 hours.','Stay consistent.','Enjoy the process!']]],foot:'Little by little, to big results!',set:(i,n,k,s)=>`Exercise ${i} of ${n}, set ${k} of ${s}`}};
+let progWeek=1;try{progWeek=+localStorage.getItem('fbit-week')||1}catch(e){}
+function startDay(d){
+  const sr=lang==='sr',I=INFO[lang],work=[];
+  d.ex.forEach(([id,nsr,nen,sets,kg,band,note,secs],i)=>{const n=progWeek===1?2:3;
+    for(let k=1;k<=n;k++)work.push({type:'work',id,kg:kg||0,secs:secs||45,label:I.set(i+1,d.ex.length,k,n)})});
+  const [c,min]=d.cardio;work.push({type:'work',id:c,kg:0,secs:min*60,label:I.boxes&&(sr?'Kardio':'Cardio')});
+  runSteps(withRests(work,+$('rest').value));
+}
+function drawHome(){
+  const sr=lang==='sr',I=INFO[lang];
+  const wk=el('select',{id:'progweek'},...[1,2,3,4].map(n=>el('option',{value:n,textContent:n})));wk.value=progWeek;
+  wk.onchange=()=>{progWeek=+wk.value;try{localStorage.setItem('fbit-week',progWeek)}catch(e){}drawWeek()};
+  $('home').replaceChildren(
+    el('header',{className:'phead'},el('h2',{textContent:I.title}),el('p',{textContent:I.tag}),el('div',{className:'facts'},...I.facts.map(f=>el('span',{textContent:f})))),
+    el('label',{className:'wk'},el('span',{textContent:I.week}),wk),
+    el('div',{className:'days'},...HOME.map(d=>{
+      const card=el('section',{className:'pday4'});card.style.setProperty('--c',d.color);
+      const tiles=d.ex.map(([id,nsr,nen,sets,kg,band,note],i)=>el('div',{className:'tile'},el('b',{textContent:`${i+1}. ${sr?nsr:nen}${kg?` (${kg} kg)`:''}`}),figure(id,!!band),
+        el('span',{className:'reps',textContent:(sr?sets:sets.replace('sek','sec'))+(note?' '+I.note[note]:'')})));
+      const [c,,hsr,hen,ssr,sen]=d.cardio;
+      card.append(el('h3',{textContent:`${sr?d.sr:d.en}: ${sr?d.tsr:d.ten}`}),el('div',{className:'tiles'},...tiles),
+        el('div',{className:'cardio'},figure(c),el('div',{},el('b',{textContent:sr?hsr:hen}),el('span',{textContent:sr?ssr:sen}))),
+        el('button',{type:'button',className:'go',textContent:I.go,onclick:()=>startDay(d)}));
+      return card})),
+    el('div',{className:'boxes'},...I.boxes.map(([h,l])=>el('div',{className:'muscle'},el('h3',{textContent:h}),el('ul',{},...l.map(x=>el('li',{textContent:x})))))),
+    el('p',{className:'foot',textContent:I.foot}));
+}
+applyLang();
 </script>
 </body>
 </html>
